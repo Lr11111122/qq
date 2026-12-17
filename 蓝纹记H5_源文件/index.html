@@ -1,0 +1,2844 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>蓝纹记 · 文山苗族蜡染传习工坊</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+:root{
+  --serif:"Noto Serif SC","Songti SC","STSong",serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --navy:#101f36;
+  --indigo:#1d3557;
+  --blue:#2d5486;
+  --gold:#b18a4b;
+  --gold-2:#cfa96a;
+  --gold-3:#e9d6ab;
+  --paper:#f7f1e3;
+  --paper-2:#efe5d2;
+  --brown:#443c30;
+  --muted:#8b8272;
+}
+html,body{height:100%;overflow:hidden;background:#080f1b;font-family:var(--sans);color:var(--brown)}
+body{display:flex;align-items:center;justify-content:center}
+#frame{position:fixed;left:50%;top:50%;width:375px;height:724px;transform-origin:50% 50%;
+  background:var(--navy);overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6);border-radius:14px}
+.screen{position:absolute;inset:0;opacity:0;visibility:hidden;transform:translateY(10px);
+  transition:opacity .42s ease,transform .42s ease;z-index:1;overflow:hidden}
+.screen.on{opacity:1;visibility:visible;transform:none;z-index:3}
+.screen.paper{background:linear-gradient(180deg,#f8f2e5,#f1e8d6)}
+.screen.dark{background:radial-gradient(120% 80% at 50% 20%,#16263f,#0b1728 70%)}
+img{display:block}
+button{font-family:var(--sans);border:none;background:none;cursor:pointer;color:inherit}
+button:active{transform:scale(.97);transition:transform .12s}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:700}
+
+/* ---------- 通用组件 ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;height:54px;border-radius:999px;
+  font-size:17px;letter-spacing:.12em;font-weight:500;padding:0 34px;
+  transition:transform .14s,box-shadow .2s,opacity .2s}
+.btn.gold{background:linear-gradient(180deg,#cbb079,#a5813f);color:#fdf8ec;
+  box-shadow:0 10px 24px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn.primary{background:linear-gradient(180deg,#2c4f7e,#1b3355);color:#f4f1e6;
+  box-shadow:0 8px 18px rgba(20,35,60,.28),inset 0 1px 0 rgba(255,255,255,.18)}
+.btn.ghost{background:transparent;border:1px solid rgba(45,84,134,.55);color:#2d5486}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.back{position:absolute;left:14px;top:24px;width:38px;height:38px;border-radius:50%;
+  background:rgba(255,255,255,.72);color:#2b4a74;font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 8px rgba(0,0,0,.12);z-index:6}
+.back.light{background:rgba(255,255,255,.14);color:#e8ddc4}
+.chip{position:absolute;left:14px;top:22px;height:38px;padding:0 15px;border-radius:999px;
+  display:flex;align-items:center;gap:6px;font-size:13px;color:#31425c;
+  background:rgba(250,246,236,.92);box-shadow:0 4px 12px rgba(0,0,0,.14);z-index:7;letter-spacing:.08em}
+.chip svg{width:15px;height:15px}
+.hub-chip{color:#ece3cd;background:linear-gradient(180deg,rgba(250,246,236,.15),rgba(250,246,236,.07));
+  border:1px solid rgba(201,168,106,.42);box-shadow:0 6px 14px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.14);
+  letter-spacing:.14em;font-size:12px;height:36px;padding:0 14px;backdrop-filter:blur(3px)}
+.hub-chip:active{transform:scale(.97)}
+.hub-chip{transition:opacity .24s ease}
+.snd{transition:opacity .24s ease}
+.topbar{position:absolute;left:0;right:0;top:0;height:88px;z-index:5;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:linear-gradient(180deg,#f8f2e5 60%,rgba(248,242,229,.75));border-bottom:1px solid rgba(160,140,105,.14)}
+.topbar h2{font-size:23px;color:#26446c;letter-spacing:.12em;line-height:1.1;padding:0 124px}
+.topbar p{font-size:12.5px;color:#8a806c;margin-top:6px;letter-spacing:.1em;padding:0 124px;text-align:center}
+.footer-mark{position:absolute;left:0;right:0;bottom:24px;text-align:center;font-size:11px;
+  letter-spacing:.22em;color:rgba(214,224,238,.42)}
+
+/* ---------- 封面 ---------- */
+.cover .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.9) saturate(.92)}
+.cover .veil{position:absolute;inset:0;
+  background:radial-gradient(62% 42% at 50% 40%,rgba(10,22,40,.18),rgba(5,12,24,.86) 92%),
+  linear-gradient(180deg,rgba(4,10,20,.5),rgba(4,10,20,.12) 38%,rgba(4,10,20,.72) 100%)}
+.cover .inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+  padding-top:112px;text-align:center}
+.bfly{width:64px;height:64px;color:rgba(244,238,224,.92);opacity:.94}
+.cover h1{font-family:var(--serif);font-size:46px;font-weight:900;letter-spacing:.16em;
+  color:#f8f4e8;margin-top:26px;text-shadow:0 3px 22px rgba(0,0,0,.5)}
+.cover .sub{font-size:12.5px;letter-spacing:.16em;color:#cfd8e4;margin-top:14px}
+.orn{display:flex;align-items:center;gap:12px;margin-top:30px;color:#c8a86a;opacity:.85}
+.orn i{width:8px;height:8px;border:1px solid #c8a86a;transform:rotate(45deg)}
+.orn span{width:44px;height:1px;background:linear-gradient(90deg,transparent,#c8a86a,transparent)}
+.cover .poem{margin-top:30px;font-size:15px;line-height:2.2;color:#e2e7ee;letter-spacing:.12em;
+  font-family:var(--sans);text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.cover .enter{position:absolute;bottom:118px;left:50%;transform:translateX(-50%);
+  width:186px;height:56px;font-size:18px;letter-spacing:.16em}
+.cover .hint{position:absolute;bottom:88px;left:0;right:0;text-align:center;font-size:12px;
+  letter-spacing:.2em;color:rgba(230,236,244,.6)}
+
+/* ---------- 剧情 ---------- */
+.story .bg{position:absolute;left:0;right:0;top:0;height:520px;width:100%;object-fit:cover;object-position:50% 30%;
+  filter:saturate(1.02) brightness(.98)}
+.story .veil{position:absolute;left:0;right:0;top:0;height:520px;
+  background:linear-gradient(180deg,rgba(12,24,42,.18),rgba(12,24,42,0) 40%,rgba(12,24,42,.1) 70%,rgba(12,24,42,.55) 100%)}
+.portrait{position:absolute;left:50%;bottom:238px;width:286px;transform:translateX(-50%);
+  pointer-events:none;filter:drop-shadow(0 14px 22px rgba(20,30,45,.32));transition:opacity .35s,transform .35s}
+.portrait.hide{opacity:0;transform:translate(-50%,12px)}
+.dlg{position:absolute;left:0;right:0;bottom:0;min-height:250px;padding:22px 26px 24px;
+  background:linear-gradient(180deg,#fbf6ea,#f3ead7);border-radius:24px 24px 0 0;
+  box-shadow:0 -14px 34px rgba(20,25,30,.3);z-index:4}
+.dname{display:flex;align-items:center;gap:9px;font-size:19px;font-family:var(--serif);
+  font-weight:700;color:#26446c;letter-spacing:.1em}
+.dname i{width:4px;height:17px;border-radius:2px;background:linear-gradient(180deg,#d5bb84,#a8843f)}
+.d-badge{font-style:normal;font-family:var(--sans);font-size:10px;letter-spacing:.08em;color:#a08246;
+  border:1px solid rgba(201,168,106,.55);background:rgba(201,168,106,.12);border-radius:999px;
+  padding:2px 9px;line-height:1.6;white-space:nowrap}
+.dtext{margin-top:16px;font-size:16.5px;line-height:1.95;color:#4a4335;min-height:96px;
+  font-family:var(--sans);letter-spacing:.02em;text-align:justify}
+.dnext{position:absolute;right:24px;bottom:16px;font-size:11.5px;letter-spacing:.16em;color:#a49a86;
+  animation:blink 1.8s infinite}
+@keyframes blink{0%,100%{opacity:.35}50%{opacity:.9}}
+
+/* ---------- 染坊 hub ---------- */
+.hub .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  filter:blur(2.5px) brightness(.5) saturate(.88) contrast(1.04);transform:scale(1.08)}
+.hub .veil{position:absolute;inset:0;background:
+  radial-gradient(74% 44% at 50% 8%,rgba(30,52,82,.42),rgba(7,14,25,.86) 70%),
+  linear-gradient(180deg,rgba(9,18,32,.72) 0%,rgba(9,18,32,.28) 38%,rgba(7,14,25,.9) 100%)}
+.hub-frame{position:absolute;inset:9px;border:1px solid rgba(201,168,106,.34);border-radius:18px;
+  pointer-events:none;z-index:6}
+.hub-frame:before,.hub-frame:after{content:'';position:absolute;width:18px;height:18px;
+  border:1px solid rgba(214,183,120,.7)}
+.hub-frame:before{left:-1px;top:-1px;border-right:0;border-bottom:0;border-radius:18px 0 0 0}
+.hub-frame:after{right:-1px;bottom:-1px;border-left:0;border-top:0;border-radius:0 0 18px 0}
+
+/* 抬头 */
+.hub-head{position:relative;z-index:5;padding:48px 24px 0;text-align:center;color:#f5f0e3}
+.hub-head .kicker{display:flex;align-items:center;justify-content:center;gap:8px;
+  font-size:12.5px;letter-spacing:.2em;color:rgba(228,234,242,.58)}
+.hub-head .kicker i{width:24px;height:1px;flex:none;
+  background:linear-gradient(90deg,transparent,rgba(201,168,106,.75))}
+.hub-head .kicker i.r{background:linear-gradient(90deg,rgba(201,168,106,.75),transparent)}
+.hub-title{display:flex;align-items:flex-end;justify-content:center;gap:15px;margin-top:7px}
+.hub-title h2{font-family:var(--serif);font-size:38px;letter-spacing:.24em;padding-left:.24em;
+  font-weight:700;line-height:1.16;text-shadow:0 4px 18px rgba(0,0,0,.6)}
+.seal{width:31px;height:31px;margin-bottom:9px;border-radius:5px;flex:none;
+  border:1px solid rgba(198,106,84,.8);background:linear-gradient(160deg,rgba(154,60,45,.42),rgba(120,42,32,.28));
+  color:#f0c3b1;font-family:var(--serif);font-size:11.5px;line-height:1.18;
+  display:flex;align-items:center;justify-content:center;
+  writing-mode:vertical-rl;text-orientation:upright;letter-spacing:.02em}
+.hub-tag{margin-top:9px;font-size:12.5px;line-height:1.7;letter-spacing:.08em;
+  color:rgba(228,234,242,.46)}
+
+/* 关卡布牌 */
+.tasks{position:relative;z-index:5;padding:0 16px 0;display:flex;flex-direction:column;gap:10px}
+.task{position:relative;display:flex;align-items:stretch;width:100%;height:92px;border-radius:14px;
+  overflow:hidden;text-align:left;padding:0;
+  background:
+    repeating-linear-gradient(45deg,rgba(38,68,108,.02) 0 1px,transparent 1px 5px),
+    repeating-linear-gradient(-45deg,rgba(38,68,108,.02) 0 1px,transparent 1px 5px),
+    linear-gradient(150deg,#fdfaf4 0%,#f6efdf 58%,#eee3cc 100%);
+  border:1px solid rgba(201,168,106,.42);
+  box-shadow:0 12px 22px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.9);
+  transition:transform .16s ease,box-shadow .2s ease;
+  animation:cardIn .46s cubic-bezier(.22,.72,.28,1) both}
+.tasks .task:nth-child(1){animation-delay:.04s}
+.tasks .task:nth-child(2){animation-delay:.11s}
+.tasks .task:nth-child(3){animation-delay:.18s}
+@keyframes cardIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.task:active{transform:scale(.986);box-shadow:0 7px 14px rgba(0,0,0,.3)}
+.task .spine{position:relative;width:26px;flex:none;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(175deg,#2d5077,#152740 70%,#102033);color:#e9d9b4;
+  font-family:var(--serif);font-size:13px;letter-spacing:.06em;
+  writing-mode:vertical-rl;text-orientation:upright}
+.task .spine:after{content:'';position:absolute;right:0;top:0;bottom:0;width:1px;
+  background:linear-gradient(180deg,rgba(201,168,106,.08),rgba(201,168,106,.55),rgba(201,168,106,.08))}
+.task .ico{width:38px;height:38px;border-radius:50%;flex:none;margin:0 11px 0 12px;align-self:center;
+  display:flex;align-items:center;justify-content:center;color:#2a4a76;
+  background:radial-gradient(circle at 34% 26%,#fefbf4,#efe2c7);
+  box-shadow:0 0 0 1px rgba(201,168,106,.55),0 4px 9px rgba(60,50,30,.18)}
+.task .ico svg{width:19px;height:19px}
+.task .tx{align-self:center;flex:1;min-width:0}
+.task .tx b{display:block;font-family:var(--serif);font-size:17px;color:#223d61;letter-spacing:.06em}
+.task .tx .sub{display:block;font-size:12.5px;color:#857b68;margin-top:3px;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.task .tx .meta{display:block;font-size:11.5px;color:#9c8f77;margin-top:3px;letter-spacing:.03em}
+.task .rt{flex:none;align-self:center;display:flex;flex-direction:row;   align-items:center;gap:8px;margin-right:9px}
+.task .rt em{font-style:normal;font-size:11.5px;letter-spacing:.05em;color:#a08246}
+.task .chev{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  color:#fff;background:linear-gradient(160deg,#cdac74,#a5813f);box-shadow:0 4px 9px rgba(150,110,40,.3)}
+.task .chev svg{width:13px;height:13px}
+.task.done-card{background:
+    repeating-linear-gradient(45deg,rgba(60,105,80,.025) 0 1px,transparent 1px 4px),
+    repeating-linear-gradient(-45deg,rgba(60,105,80,.025) 0 1px,transparent 1px 4px),
+    linear-gradient(150deg,#fbfaf3 0%,#f2f4e9 60%,#e9eee1 100%)}
+.task.done-card .spine{background:linear-gradient(175deg,#c9a86a,#9d7a3c 74%,#8a6a31);color:#fdf7e8}
+.task.done-card .ico{color:#3d7757;box-shadow:0 0 0 1px rgba(110,160,125,.55),0 4px 9px rgba(40,80,55,.16)}
+.task.done-card .rt em{color:#3d7757}
+.task.done-card .chev{background:linear-gradient(160deg,#85b795,#41795a);box-shadow:0 4px 9px rgba(50,110,70,.28)}
+/* 进度 */
+.hub-panel{position:relative;z-index:5;margin:13px 18px 0;padding:11px 12px 10px;border-radius:15px;   background:linear-gradient(180deg,rgba(11,21,36,.52),rgba(9,17,30,.34));   border:1px solid rgba(201,168,106,.22);   box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.hsec{position:relative;z-index:5;display:flex;align-items:center;gap:8px;margin:14px 20px 9px;   font-size:11.5px;letter-spacing:.22em;color:rgba(226,232,240,.44)}
+.hsec i{flex:1;height:1px;background:linear-gradient(90deg,rgba(226,232,240,.16),transparent)}
+.hsec em{font-style:normal;letter-spacing:.1em;color:rgba(201,168,106,.8)}
+.hp-label{display:flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.22em;
+  color:rgba(226,232,240,.44);margin:0 3px 10px}
+.hp-label:after{content:'';flex:1;height:1px;
+  background:linear-gradient(90deg,rgba(226,232,240,.16),transparent)}
+.progress-dots{display:flex;align-items:flex-start;justify-content:center;gap:5px}
+.step{display:flex;flex-direction:column;align-items:center;gap:6px;flex:none}
+.step .sdot{width:31px;height:31px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-size:11.5px;letter-spacing:.02em;
+  color:rgba(240,244,250,.7);border:1px solid rgba(214,224,236,.3);
+  background:rgba(255,255,255,.05);transition:all .3s}
+.step em{font-style:normal;font-size:11.5px;letter-spacing:.1em;color:rgba(228,234,242,.5)}
+.step.done .sdot{background:linear-gradient(180deg,#d6bd85,#a5813f);border-color:transparent;color:#fff;
+  box-shadow:0 4px 11px rgba(165,129,63,.45)}
+.step.done em{color:rgba(236,222,190,.92)}
+.sline{width:26px;height:1px;margin-top:15px;flex:none;
+  background:repeating-linear-gradient(90deg,rgba(214,224,236,.34) 0 3px,transparent 3px 7px)}
+.hub-bar{margin:13px 30px 0;height:3px;border-radius:3px;background:rgba(255,255,255,.09);overflow:hidden}
+.hub-bar i{display:block;height:100%;width:0;border-radius:3px;
+  background:linear-gradient(90deg,#a5813f,#d8bd85 70%,#efdfba);transition:width .55s ease}
+.hub-stat{margin-top:9px;text-align:center;font-size:11.5px;
+  color:rgba(228,234,242,.62);letter-spacing:.14em}
+.hub-note{position:relative;z-index:5;margin-top:10px;text-align:center;font-size:11px;
+  letter-spacing:.14em;color:rgba(228,234,242,.36)}
+.hub-cta{position:relative;z-index:5;display:flex;justify-content:center;margin-top:12px}
+.hub-cta .btn{height:47px;font-size:15.5px;box-shadow:0 10px 22px rgba(150,115,55,.35)}
+.hub .footer-mark{bottom:13px;letter-spacing:.22em;color:rgba(226,232,240,.32)}
+
+
+.hub .grain{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.07;
+  mix-blend-mode:soft-light;pointer-events:none;z-index:2}
+
+.hub-quote{position:relative;z-index:5;margin:12px 26px 0;font-family:var(--sans);font-size:11.5px;   line-height:1.8;color:rgba(226,232,240,.46);letter-spacing:.04em;text-align:center}
+.hub-quote em{display:block;margin-top:4px;font-style:normal;font-size:10.5px;letter-spacing:.18em;
+  color:rgba(201,168,106,.66)}
+
+/* 目录页滚动容器 */
+.hub-scroll{position:absolute;inset:0;z-index:4;overflow-y:auto;overflow-x:hidden;
+  padding-bottom:4px;overscroll-behavior:contain;scrollbar-width:none}
+.hub-scroll::-webkit-scrollbar{display:none;width:0;height:0}
+
+/* 纹样图谱（目录页内嵌） */
+.hub-atlas{position:relative;z-index:5;margin:0 16px}
+.atl-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 7px}
+.ac{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.ac .ph{position:relative;width:100%;aspect-ratio:1/1;border-radius:9px;overflow:hidden;
+  background:#0d1a2c;box-shadow:0 6px 13px rgba(0,0,0,.34),0 0 0 1px rgba(201,168,106,.4);
+  transition:transform .16s ease,box-shadow .2s ease}
+.ac .ph img{width:100%;height:100%;object-fit:cover;filter:saturate(.94) contrast(1.03)}
+.ac .ph:after{content:'';position:absolute;inset:0;border-radius:9px;
+  box-shadow:inset 0 0 0 1px rgba(233,214,171,.26),
+             inset 0 -16px 18px -12px rgba(6,12,22,.7)}
+.ac:active .ph{transform:scale(.94);box-shadow:0 3px 8px rgba(0,0,0,.4),0 0 0 1px rgba(214,183,120,.7)}
+.ac em{font-style:normal;font-size:11.5px;letter-spacing:.01em;color:rgba(232,238,246,.62);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.ac .ck{position:absolute;right:4px;top:4px;width:14px;height:14px;border-radius:50%;z-index:2;
+  display:flex;align-items:center;justify-content:center;font-size:8px;font-style:normal;
+  color:#fdf7e8;background:linear-gradient(160deg,#cbb079,#a5813f);box-shadow:0 1px 3px rgba(0,0,0,.45)}
+.atl-more{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;margin-top:9px;
+  height:31px;border-radius:9px;font-size:11.5px;letter-spacing:.16em;color:rgba(233,214,171,.74);
+  border:1px dashed rgba(201,168,106,.32);background:rgba(255,255,255,.028)}
+.atl-more:active{background:rgba(201,168,106,.14)}
+.hub-foot{position:relative;z-index:5;margin:14px 0 34px;text-align:center;font-size:11px;
+  letter-spacing:.22em;color:rgba(226,232,240,.3)}
+.hub-fade{position:absolute;left:0;right:0;bottom:0;height:30px;z-index:5;pointer-events:none;
+  background:linear-gradient(180deg,rgba(8,15,27,0),rgba(8,15,27,.9))}
+
+/* ---------- 纹样配对 ---------- */
+.match-body{position:absolute;top:96px;left:0;right:0;bottom:56px;padding:10px 18px 0;
+  display:flex;gap:12px;align-items:center}
+.m-left{width:112px;display:flex;flex-direction:column;gap:13px}
+.m-right{flex:1;display:flex;flex-direction:column;gap:13px}
+.ptile{position:relative;height:104px;border-radius:13px;overflow:hidden;border:2px solid transparent;
+  box-shadow:0 4px 12px rgba(60,50,30,.16);transition:border-color .18s,transform .18s,opacity .2s;background:#e8dcc3}
+.ptile img{width:100%;height:100%;object-fit:cover}
+.ptile .zoom{position:absolute;left:6px;bottom:6px;width:24px;height:24px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;color:#fdf6e4;
+  background:rgba(13,25,42,.7);box-shadow:0 2px 7px rgba(0,0,0,.3),inset 0 0 0 1px rgba(247,236,214,.58)}
+.ptile .zoom svg{width:12.5px;height:12.5px}
+.ptile.sel{border-color:#c9a86a;transform:translateY(-2px);box-shadow:0 8px 18px rgba(160,120,50,.35)}
+.ptile.matched{opacity:.5}
+.ptile.matched .tick{position:absolute;right:6px;bottom:6px;width:22px;height:22px;border-radius:50%;
+  background:linear-gradient(160deg,#cfb27a,#a5813f);color:#fff;font-size:13px;font-style:normal;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.mcard{height:112px;border-radius:13px;padding:12px 13px;background:rgba(255,252,244,.92);
+  border:1px solid rgba(170,150,110,.22);box-shadow:0 3px 10px rgba(70,58,35,.08);
+  transition:border-color .18s,background .2s,transform .18s;overflow:hidden;text-align:left}
+.mcard h4{font-size:16px;color:#2b4a74;letter-spacing:.04em}
+.mcard p{font-size:12px;line-height:1.65;color:#7c7363;margin-top:5px;letter-spacing:.02em;
+  display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.mcard.matched{border-color:#c9a86a;background:rgba(247,236,208,.95);opacity:.75}
+.mcard.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.match-foot{position:absolute;left:0;right:0;bottom:0;height:56px;display:flex;align-items:center;
+  justify-content:space-between;padding:0 20px;background:rgba(244,236,219,.9);border-top:1px solid rgba(170,150,110,.16)}
+.match-foot .mhint{font-size:11.5px;letter-spacing:.02em;color:#8a8070;flex:1;text-align:center;padding:0 8px}
+.match-foot .demo-chip{flex:none;margin-left:-4px}
+.match-foot .mscore{font-size:12.5px;color:#a08246;letter-spacing:.08em}
+.mscore b{font-family:var(--serif);font-size:17px;color:#26446c}
+
+/* ---------- 结算（纹样/苗装） ---------- */
+.result2 .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.82) saturate(.9)}
+.result2 .veil{position:absolute;inset:0;background:radial-gradient(64% 44% at 50% 44%,rgba(8,18,34,.3),rgba(4,10,20,.86))}
+.result2 .inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+  padding-top:100px;text-align:center;color:#f5f1e5}
+.result2 .bfly{width:56px;height:56px;color:rgba(244,238,224,.9)}
+.result2 h1{font-size:38px;letter-spacing:.1em;margin-top:26px;color:#faf6ea;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.result2 .sub{font-size:14px;letter-spacing:.14em;color:rgba(226,233,243,.78);margin-top:14px}
+.score-pill{margin-top:26px;padding:11px 30px;border-radius:999px;background:rgba(43,74,116,.62);
+  border:1px solid rgba(190,206,224,.24);font-size:16px;letter-spacing:.14em;color:#eae4d4}
+.score-pill b{font-family:var(--serif);font-size:24px;color:#f0d9a8;margin-left:4px}
+.result2 .body{position:absolute;left:46px;right:46px;bottom:150px;font-size:14px;line-height:2.05;
+  letter-spacing:.08em;color:rgba(216,225,236,.8);text-align:center;font-family:var(--sans)}
+.result2 .btn{position:absolute;bottom:56px;left:50%;transform:translateX(-50%);width:196px;height:54px}
+
+/* ---------- 苗装服饰 · 拼贴版式（按参考图） ---------- */
+.asm-stage{position:absolute;left:0;right:0;top:92px;bottom:96px;overflow:hidden;
+  background:linear-gradient(180deg,#f3ecdc,#eee2cb)}
+.asm-stage::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.10;
+  background:url('assets/texture_s.jpg') center/cover}
+.corner{position:absolute;z-index:1;pointer-events:none}
+.corner::after{content:'';position:absolute;inset:0;background:url('assets/p_zigzag_s.jpg') center/cover;opacity:.22;mix-blend-mode:screen}
+.corner.tl{left:0;top:0;width:128px;height:128px;clip-path:polygon(0 0,100% 0,0 100%);background:#163353}
+.corner.tr{right:0;top:0;width:128px;height:128px;clip-path:polygon(100% 0,0 0,100% 100%);background:#163353}
+.corner.bl{left:0;bottom:0;width:140px;height:140px;clip-path:polygon(0 100%,0 0,100% 100%);background:#163353}
+.corner.br{right:0;bottom:0;width:140px;height:140px;clip-path:polygon(100% 100%,100% 0,0 100%);background:#163353}
+.ribbon{position:absolute;z-index:1;pointer-events:none;height:16px;border-radius:3px;opacity:.88}
+.ribbon.rl{left:-34px;bottom:74px;width:176px;transform:rotate(-24deg);background:#8a2f3a}
+.ribbon.rr{right:-22px;top:210px;width:128px;transform:rotate(38deg);background:#1d3f63}
+.asm-body-wrap{position:absolute;left:50%;top:58px;transform:translateX(-50%);width:212px;height:344px;z-index:2}
+.asm-halo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:202px;height:330px;
+  border-radius:48% 48% 40% 40%;background:radial-gradient(ellipse at 50% 36%,rgba(255,255,250,.9),rgba(243,231,208,.32));
+  border:none;box-shadow:0 10px 24px rgba(90,70,40,.14)}
+.asm-body{width:100%;height:100%;object-fit:contain;display:block;position:relative;z-index:1;
+  filter:drop-shadow(0 6px 10px rgba(70,55,30,.22))}
+.asm-body.dressed{display:block}
+.pocket{position:absolute;top:126px;width:104px;display:flex;flex-direction:column;gap:20px;z-index:4}
+.pocket.left{left:12px;right:auto}
+.pocket.right{left:259px;right:auto}
+.pcard{width:104px;background:#fbf7ee;border:none;border-radius:13px;padding:10px 8px 9px;
+  display:flex;flex-direction:column;align-items:center;gap:7px;transition:.18s;
+  box-shadow:0 6px 16px rgba(80,64,38,.16)}
+.pcard:nth-child(odd){transform:rotate(-1.6deg)}
+.pcard:nth-child(even){transform:rotate(1.6deg)}
+.pcard em{font-style:normal;font-size:13px;color:#3a332a;letter-spacing:.06em;font-family:var(--sans);font-weight:600}
+.pcard img{width:80px;height:80px;object-fit:contain;display:block}
+.pcard.sel{background:#fff9ec;box-shadow:0 7px 18px rgba(170,130,60,.26)}
+.pcard.sel em{color:#a08246}
+.pcard.done{opacity:.42}
+.asm-bottom{position:absolute;left:0;right:0;bottom:0;height:96px;padding:12px 16px 14px;z-index:5;
+  background:linear-gradient(180deg,#fbf6ea,#f2e9d7);border-radius:24px 24px 0 0;box-shadow:0 -12px 30px rgba(30,35,40,.18)}
+.asm-hint{text-align:center;font-size:12px;color:#8a8170;letter-spacing:.04em;min-height:18px}
+.asm-hint b{color:#a08246}
+.bottom-row{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+.asm-count{font-size:13px;color:#5c5446;letter-spacing:.05em}
+.asm-count b{color:#a08246}
+
+/* ---------- 纹样选择 ---------- */
+.pick-list{position:absolute;top:100px;left:18px;right:18px;bottom:18px;overflow:auto;display:flex;flex-direction:column;gap:13px;scrollbar-width:none;justify-content:center}
+.pick-list::-webkit-scrollbar{display:none}
+.pick{display:flex;gap:14px;align-items:center;padding:12px 14px 12px 12px;border-radius:16px;
+  background:rgba(255,252,244,.94);box-shadow:0 6px 18px rgba(70,58,35,.12);text-align:left;border:1px solid rgba(180,160,120,.16);flex:none}
+.pick img{width:82px;height:82px;border-radius:11px;object-fit:cover;flex:none}
+.pick .pk{flex:1}
+.pick h4{font-size:18px;color:#2b4a74;letter-spacing:.05em}
+.pick p{font-size:12px;line-height:1.6;color:#837a69;margin-top:5px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pick .go{width:20px;height:20px;color:#c9a86a;flex:none}
+
+/* ---------- 点蜡 ---------- */
+.wax-wrap{position:absolute;left:17px;top:94px;width:341px;height:385px;border-radius:16px;overflow:hidden;
+  background:#f7f0dc;box-shadow:0 8px 24px rgba(70,58,35,.16);border:1px solid rgba(180,160,120,.25)}
+#waxCanvas{touch-action:none;display:block}
+.wax-panel{position:absolute;left:0;right:0;bottom:0;height:246px;padding:16px 20px 0;z-index:5;
+  background:linear-gradient(180deg,#fdf9ef,#f4ecda);border-radius:22px 22px 0 0;
+  box-shadow:0 -10px 26px rgba(40,40,30,.16)}
+.cov-row{display:flex;align-items:center;justify-content:space-between;font-size:14px;color:#4a4335;letter-spacing:.06em}
+.cov-row b{font-family:var(--serif);font-size:17px;color:#a08246}
+.bar{height:7px;border-radius:4px;background:#e6dcc4;margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,#cbb079,#a5813f);transition:width .18s}
+.wax-hint{font-size:12.5px;line-height:1.75;color:#877e6c;margin-top:12px;letter-spacing:.02em}
+.btn-row{display:flex;gap:12px;margin-top:14px}
+.btn-row .btn{flex:1;min-width:0;height:52px;font-size:16px;padding:0}
+.wax-toast{position:absolute;left:50%;top:-2px;transform:translate(-50%,-8px);background:rgba(35,55,85,.82);
+  color:#f3ecda;font-size:12.5px;padding:7px 16px;border-radius:999px;opacity:0;transition:.3s;z-index:9;white-space:nowrap}
+.wax-toast.show{opacity:1;transform:translate(-50%,6px)}
+
+/* ---------- 染色 ---------- */
+#dyeCanvas{display:block}
+.cloth-wrap{position:absolute;left:17px;top:94px;width:341px;height:385px;border-radius:16px;overflow:hidden;
+  box-shadow:0 10px 28px rgba(20,30,45,.18)}
+.dye-note{position:absolute;left:24px;right:24px;top:500px;text-align:center;font-size:13.5px;
+  color:#7c7260;line-height:1.8;letter-spacing:.04em;font-family:var(--sans)}
+.dye-steps{position:absolute;left:0;right:0;bottom:28px;display:flex;justify-content:center;gap:26px}
+.dstep{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:11px;color:#9a9080;letter-spacing:.06em}
+.dstep i{width:28px;height:28px;border-radius:50%;background:#e6dcc4;color:#9a8f79;font-style:normal;
+  font-size:12px;display:flex;align-items:center;justify-content:center;transition:.3s}
+.dstep.on i{background:linear-gradient(180deg,#cbb079,#a5813f);color:#fff}
+.dstep.on{color:#a08246}
+
+/* ---------- 成品 ---------- */
+.res-head{position:relative;padding-top:26px;text-align:center}
+.res-head h2{font-size:30px;color:#e2c184;letter-spacing:.24em;font-weight:700}
+.frame{position:absolute;left:50%;top:80px;transform:translateX(-50%);width:330px;height:370px;
+  padding:12px;background:#faf6ea;border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.4)}
+.frame canvas{width:306px;height:346px;display:block;border-radius:7px}
+.res-text{position:absolute;left:24px;right:24px;top:452px;text-align:center;font-size:14px;
+  line-height:1.78;color:#c9d3e2;letter-spacing:.04em;font-family:var(--sans)}
+.res-text em{font-style:normal;color:#e2c184;display:block;margin-top:3px}
+.gold-steps{position:absolute;left:0;right:0;top:556px;display:flex;justify-content:center;gap:24px}
+.gstep{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:11px;color:#b9c4d6;letter-spacing:.06em}
+.gstep i{width:34px;height:34px;border-radius:50%;background:linear-gradient(180deg,#cbb079,#a5813f);
+  color:#fff;font-style:normal;font-size:13px;display:flex;align-items:center;justify-content:center}
+.res-btn{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);width:200px;height:50px;font-size:16px}
+
+/* ---------- 通关 ---------- */
+.final .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.86)}
+.final .veil{position:absolute;inset:0;background:radial-gradient(60% 40% at 50% 44%,rgba(10,22,40,.24),rgba(4,10,20,.86))}
+.fin-card{position:absolute;left:34px;right:34px;top:104px;bottom:104px;border-radius:20px;
+  background:linear-gradient(180deg,rgba(250,246,236,.96),rgba(240,231,212,.94));
+  box-shadow:0 18px 40px rgba(0,0,0,.4);display:flex;flex-direction:column;align-items:center;
+  padding:32px 26px;text-align:center}
+.fin-card .bfly{width:50px;height:50px;color:#2a4a72;opacity:.85}
+.fin-card h1{font-size:27px;color:#26446c;letter-spacing:.12em;margin-top:18px}
+.fin-card .fin-sub{font-size:11px;letter-spacing:.22em;color:#9c917c;margin-top:10px}
+.fin-score{margin-top:22px;display:flex;flex-direction:column;align-items:center}
+.fin-score b{font-family:var(--serif);font-size:40px;color:#a5813f;line-height:1}
+.fin-score span{font-size:11px;letter-spacing:.2em;color:#9c917c;margin-top:6px}
+.fin-line{width:44px;height:1px;background:#cdbb95;margin:22px 0 18px}
+.fin-text{font-size:14px;line-height:2.05;color:#4d4638;font-family:var(--sans);letter-spacing:.03em}
+.fin-tags{display:flex;gap:8px;margin-top:20px}
+.fin-tags span{font-size:11px;padding:5px 10px;border-radius:999px;background:rgba(45,84,134,.1);color:#33547c}
+.fin-card .btn{position:static;margin-top:auto;width:180px;height:48px;font-size:15px}
+
+/* ---------- 弹层：纹样说明 / 图鉴 ---------- */
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:12;height:auto;max-height:88%;
+  background:linear-gradient(180deg,#fdf8ed,#f3ead8);border-radius:24px 24px 0 0;
+  box-shadow:0 -16px 40px rgba(0,0,0,.3);padding:20px 24px 22px;transform:translateY(105%);
+  transition:transform .38s cubic-bezier(.22,.8,.28,1)}
+.sheet.on{transform:none}
+.sheet .sh-head{display:flex;align-items:center;justify-content:space-between}
+.sheet .sh-title{font-family:var(--serif);font-size:20px;color:#2b4a74;letter-spacing:.08em;font-weight:700}
+.sh-note{display:none;margin:10px 0 2px;font-size:10.5px;letter-spacing:.06em;color:#a08246;text-align:center}
+#patSheet[data-preview="1"] .sh-note{display:block}
+.round-x{width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.06);color:#7b7364;font-size:16px;
+  display:flex;align-items:center;justify-content:center}
+.sh-body{display:flex;flex-direction:column;gap:12px;margin-top:16px;align-items:stretch}
+.sh-body img{width:100%;height:190px;padding:8px;border-radius:12px;object-fit:contain;background:#f3ecdc;border:1px solid rgba(180,150,100,.22)}
+.sh-txt h4{font-size:17px;color:#2b4a74}
+.sh-txt p{font-size:12px;line-height:1.85;color:#7b7261;margin-top:6px}
+.sheet .btn{width:100%;height:48px;font-size:15px;margin-top:16px}
+
+.modal{position:absolute;inset:0;z-index:14;display:flex;align-items:flex-end;
+  opacity:0;visibility:hidden;transition:.3s}
+.modal.on{opacity:1;visibility:visible}
+.modal-bd{position:absolute;inset:0;background:rgba(6,12,22,.62);backdrop-filter:blur(2px)}
+.modal-card{position:relative;width:100%;height:560px;background:linear-gradient(180deg,#fdf8ed,#f2e9d6);
+  border-radius:24px 24px 0 0;padding:20px 22px 26px;transform:translateY(20px);transition:.35s}
+.modal.on .modal-card{transform:none}
+.mc-head{display:flex;align-items:center;justify-content:space-between}
+.mc-head h3{font-size:20px;color:#2b4a74;letter-spacing:.1em}
+.mc-list{margin-top:14px;height:470px;overflow:auto;display:flex;flex-direction:column;gap:12px;scrollbar-width:none}
+.mc-list::-webkit-scrollbar{display:none}
+.mc-item{display:flex;gap:12px;align-items:flex-start;background:rgba(255,253,247,.86);border-radius:14px;padding:10px;
+  border:1px solid rgba(180,160,120,.16)}
+.mc-item img{width:70px;height:70px;border-radius:9px;object-fit:cover;flex:none}
+.mc-item h4{font-size:15.5px;color:#2b4a74}
+.mc-item p{font-size:11.5px;line-height:1.7;color:#7b7261;margin-top:4px}
+
+.toast{position:absolute;left:50%;bottom:120px;transform:translate(-50%,10px);background:rgba(30,50,80,.88);
+  color:#f6f0de;font-size:13px;padding:9px 18px;border-radius:999px;opacity:0;transition:.28s;z-index:11;white-space:nowrap;
+  letter-spacing:.06em;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- 图鉴 · 传承之书 ---------- */
+.codex{background:radial-gradient(125% 85% at 50% 0%,#1d3454,#0a1526 74%);color:#e9e2cf}
+.codex .cx-top{position:absolute;left:0;right:0;top:0;height:72px;z-index:6;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(180deg,rgba(13,26,44,.98),rgba(13,26,44,.72));border-bottom:1px solid rgba(200,168,106,.16)}
+.codex .cx-top h2{font-family:var(--serif);font-size:17px;letter-spacing:.22em;color:#f1e9d6;font-weight:500}
+.codex .back{top:19px;background:rgba(255,255,255,.12);color:#efe7d4}
+.cx-scroll{position:absolute;left:0;right:0;top:72px;bottom:0;overflow-y:auto;overflow-x:hidden;padding:0 18px 30px;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.cx-scroll::-webkit-scrollbar{display:none}
+.cx-hero{text-align:center;padding:18px 0 2px}
+.cx-hero svg{width:46px;height:46px;color:rgba(238,228,206,.8)}
+.cx-hero h1{font-family:var(--serif);font-size:30px;letter-spacing:.2em;color:#f7f0dd;margin-top:6px;font-weight:700}
+.cx-hero p{font-size:11px;letter-spacing:.2em;color:rgba(220,228,238,.6);margin-top:7px}
+.cx-tabs{display:flex;gap:6px;margin-top:18px}
+.cx-tab{flex:1;height:38px;border-radius:999px;border:1px solid rgba(216,226,240,.22);
+  background:rgba(255,255,255,.045);color:rgba(228,234,244,.75);font-size:12.5px;letter-spacing:.05em}
+.cx-tab.on{border-color:rgba(206,172,110,.85);background:rgba(206,172,110,.14);color:#f0d9a8}
+.cx-pane{display:none;padding-top:16px}
+.cx-pane.on{display:block}
+.cx-count{text-align:center;font-size:11.5px;letter-spacing:.08em;color:rgba(220,228,240,.58);margin:2px 0 13px}
+.cx-card{background:rgba(255,255,255,.055);border:1px solid rgba(212,222,236,.13);border-radius:16px;
+  padding:15px 15px 16px;margin-bottom:11px}
+.cx-person{display:flex;gap:13px;align-items:center}
+.cx-ava{width:62px;height:62px;border-radius:50%;flex:none;overflow:hidden;background:linear-gradient(180deg,#29456b,#16283f);
+  border:1px solid rgba(206,172,110,.5);position:relative}
+.cx-ava img{width:100%;height:100%;object-fit:cover;object-position:50% 6%;transform:scale(1.7);transform-origin:50% 12%;
+  filter:brightness(1.04) contrast(.98)}
+.cx-person h3{font-family:var(--serif);font-size:20px;color:#f6efdd;letter-spacing:.06em;font-weight:700}
+.cx-person .role{font-size:11.5px;line-height:1.6;color:#dcc38f;margin-top:4px}
+.cx-person .meta{font-size:10.5px;letter-spacing:.04em;color:rgba(220,228,240,.55);margin-top:3px}
+.cx-p{font-size:13px;line-height:1.95;color:rgba(228,234,244,.82);margin-top:11px;text-align:justify;letter-spacing:.01em}
+.cx-p b{color:#efd9a8;font-weight:500}
+.cx-quote{margin-top:12px;padding-left:11px;border-left:2px solid rgba(206,172,110,.55);
+  font-family:var(--sans);font-size:13px;line-height:1.9;color:rgba(240,232,212,.86);letter-spacing:.04em}
+.cx-sec{display:flex;align-items:center;gap:8px;margin:20px 0 11px;font-family:var(--serif);
+  font-size:14.5px;letter-spacing:.08em;color:#ecd7a6}
+.cx-sec i{width:4px;height:14px;border-radius:2px;background:linear-gradient(180deg,#dcc188,#a8843f)}
+.cx-4step{display:flex;flex-direction:column;gap:11px}
+.cx-4step .s4{display:flex;gap:12px;align-items:flex-start}
+.s4 .no{width:26px;height:26px;border-radius:50%;border:1px solid rgba(206,172,110,.48);
+  color:#e7cc96;font-size:11.5px;display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px}
+.s4 h4{font-size:13px;color:#f5edda;letter-spacing:.05em;font-weight:500}
+.s4 p{font-size:11.8px;line-height:1.8;color:rgba(226,232,242,.7);margin-top:3px}
+.cx-note{margin-top:14px;font-size:10.8px;line-height:1.8;color:rgba(214,224,238,.5);letter-spacing:.02em}
+.pat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pat-cell{position:relative;display:block;padding:0;overflow:hidden;border-radius:12px;text-align:left;
+  background:rgba(255,255,255,.06);border:1px solid rgba(212,222,236,.13)}
+.pat-cell .ph{display:block;position:relative;width:100%;padding-top:100%;overflow:hidden;background:#152439}
+.pat-cell .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pat-cell .nm{display:block;padding:7px 9px 8px;font-size:11.8px;letter-spacing:.04em;color:#eee6d2}
+.pat-cell.lock .ph img{filter:blur(1.6px) saturate(.28) brightness(.62) contrast(1.04);transform:scale(1.06)}
+.pat-cell.lock .ph::after{content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 90% at 50% 35%,rgba(20,38,66,.1),rgba(8,18,34,.55))}
+.pat-cell.lock .nm{color:rgba(230,220,196,.72)}
+.pat-cell .pv-ic{position:absolute;right:6px;top:6px;width:21px;height:21px;border-radius:50%;z-index:2;
+  background:rgba(14,28,50,.74);border:1px solid rgba(226,201,143,.45);color:#e6cf9d;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.32)}
+.pat-cell .pv-ic svg{width:12px;height:12px}
+.cx-hint{display:inline-block;margin-left:7px;padding:1px 7px;border-radius:9px;font-style:normal;
+  border:1px solid rgba(206,172,110,.38);color:#e2c98f;font-size:9.8px;letter-spacing:.04em;vertical-align:1px}
+.pat-cell .sl{position:absolute;right:6px;top:6px;width:20px;height:20px;border-radius:50%;
+  background:rgba(16,31,54,.7);color:#e8d6ac;font-size:11px;display:flex;align-items:center;justify-content:center;font-style:normal}
+
+/* ---------- 声音 ---------- */
+.snd{position:absolute;right:12px;top:58px;width:34px;height:34px;border-radius:50%;z-index:19;
+  display:flex;align-items:center;justify-content:center;background:rgba(15,29,50,.55);color:#eee3ca;
+  border:1px solid rgba(232,222,200,.24);backdrop-filter:blur(3px);box-shadow:0 3px 10px rgba(0,0,0,.3)}
+.snd svg{width:17px;height:17px}
+.snd.off{color:rgba(232,222,200,.38)}
+.snd.off::after{content:'';position:absolute;width:22px;height:1px;background:rgba(232,222,200,.55);transform:rotate(-42deg)}
+
+/* ---------- 拼合苗装 · 绣坊实景 ---------- */
+.asm-ref{position:absolute;left:10px;top:6px;width:52px;padding:3px 3px 2px;z-index:4;
+  background:rgba(255,252,244,.94);border-radius:9px;box-shadow:0 6px 16px rgba(45,35,15,.26)}
+.asm-ref img{display:block;width:46px;height:70px;object-fit:cover;object-position:50% 22%;border-radius:6px}
+.asm-ref span{display:block;text-align:center;font-size:9px;letter-spacing:.06em;color:#8a8070;margin-top:2px}
+.refbox{position:absolute;inset:0;z-index:22;display:flex;align-items:center;justify-content:center;
+  background:rgba(5,10,20,.8);opacity:0;visibility:hidden;transition:.26s}
+.refbox.on{opacity:1;visibility:visible}
+.rb-card{position:relative;width:292px;background:linear-gradient(180deg,#fbf6ea,#f1e8d6);border-radius:16px;padding:12px;
+  box-shadow:0 20px 50px rgba(0,0,0,.5);text-align:center}
+.rb-card img{width:100%;max-height:470px;object-fit:cover;border-radius:10px;display:block}
+.rb-card p{font-size:11.3px;line-height:1.7;color:#7b7261;margin-top:9px;text-align:left}
+.rb-card .rb-x{position:absolute;right:14px;top:14px;background:rgba(0,0,0,.4);color:#f1e7cf}
+
+/* ---------- 配对分组提示 ---------- */
+.round-tag{position:absolute;left:18px;top:100px;font-size:11px;letter-spacing:.1em;color:#a08246;
+  display:flex;align-items:center;gap:6px}
+.round-tag i{width:6px;height:6px;border-radius:50%;background:#c9a86a;font-style:normal}
+.match-body{top:118px}
+
+/* ---------- 选纹样 · 两列 ---------- */
+.pick-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;justify-content:flex-start;align-content:flex-start;
+  padding-top:4px;top:104px;bottom:16px}
+.pick{flex-direction:column;gap:8px;padding:8px 8px 10px;align-items:stretch}
+.pick img{width:100%;height:86px;border-radius:9px}
+.pick .pk{width:100%}
+.pick h4{font-size:14.5px}
+.pick p{font-size:10.6px;-webkit-line-clamp:unset;display:block;overflow:visible;line-height:1.62;
+  color:#837a69;text-align:justify}
+.pick-tip{grid-column:1/-1;text-align:center;font-size:10.5px;letter-spacing:.08em;
+  color:#9a9080;margin:-2px 0 1px;font-family:var(--sans)}
+.pick{position:relative}
+.pick .zoom{position:absolute;right:14px;top:14px;width:26px;height:26px;border-radius:50%;
+  background:rgba(12,24,42,.52);border:1px solid rgba(255,255,255,.28);color:#f2ead7;
+  display:flex;align-items:center;justify-content:center;z-index:2}
+.pick .zoom svg{width:13px;height:13px}
+.pick h4{display:flex;align-items:center;gap:5px}
+.snd-ic{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;flex:none;
+  border-radius:50%;color:#8a5f28;background:rgba(201,168,106,.26)}
+.snd-ic svg{width:11px;height:11px}
+.pb-snd{margin-left:auto;flex:none;display:flex;align-items:center;gap:4px;font-size:9.5px;letter-spacing:.06em;
+  color:#96703a;padding:4px 9px;border-radius:999px;border:1px solid rgba(180,140,80,.4);
+  background:rgba(201,168,106,.14)}
+.pb-snd svg{width:11px;height:11px}
+.pb-snd:active{background:rgba(201,168,106,.3)}
+.topbar p.pat-audio{display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+
+/* ---------- 纹样大图弹层 ---------- */
+.pbox{position:absolute;inset:0;z-index:60;display:none;align-items:center;justify-content:center;
+  padding:22px 16px;background:rgba(8,16,28,.62);backdrop-filter:blur(3px)}
+.pbox.on{display:flex}
+.pbox-card{position:relative;width:100%;max-height:100%;overflow:auto;border-radius:20px;
+  background:linear-gradient(180deg,#fbf7ed,#f3ecdc);border:1px solid rgba(201,168,106,.4);
+  box-shadow:0 18px 44px rgba(0,0,0,.4);padding:14px 14px 16px;
+  display:flex;flex-direction:column;animation:pbIn .22s ease-out}
+.pbox-card::-webkit-scrollbar{display:none}
+@keyframes pbIn{from{transform:translateY(10px) scale(.98);opacity:0}to{transform:none;opacity:1}}
+.pbox-card .round-x{position:absolute;right:10px;top:10px;z-index:3;background:rgba(250,246,236,.94);
+  color:#4a5f7d;box-shadow:0 3px 10px rgba(0,0,0,.2)}
+.pb-photo{width:100%;height:auto;aspect-ratio:1/1;border-radius:14px;overflow:hidden;background:#e9dcc2;
+  display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px rgba(160,130,80,.18)}
+.pb-photo img{width:100%;height:100%;object-fit:cover}
+.pb-txt{margin-top:14px;padding:0 4px}
+.pb-top{display:flex;align-items:center;gap:9px}
+.pb-top h3{font-family:var(--serif);font-size:20px;color:#27456e;letter-spacing:.08em}
+.pb-top em{font-size:10.5px;font-style:normal;color:#8b7a58;letter-spacing:.1em;
+  border:1px solid rgba(160,130,80,.42);border-radius:20px;padding:2px 9px}
+.pb-txt p{margin-top:10px;font-size:13px;line-height:1.95;color:#6f6656;text-align:justify;
+  font-family:var(--sans)}
+.pbox-card .btn{width:100%;height:50px;font-size:16px;margin-top:16px}
+.pick .go{display:none}
+
+/* ---------- 玩法说明弹窗 ---------- */
+.howto{position:absolute;inset:0;z-index:20;display:flex;align-items:flex-end;opacity:0;visibility:hidden;transition:.3s}
+.howto.on{opacity:1;visibility:visible}
+.howto-bd{position:absolute;inset:0;background:rgba(6,12,22,.62)}
+.howto-card{position:relative;width:100%;background:linear-gradient(180deg,#fdf8ed,#f2e9d6);border-radius:24px 24px 0 0;
+  padding:22px 24px 26px;transform:translateY(24px);transition:.35s;max-height:520px;display:flex;flex-direction:column}
+.howto.on .howto-card{transform:none}
+.howto-head{display:flex;align-items:center;justify-content:space-between}
+.howto-head h3{font-size:19px;color:#2b4a74;letter-spacing:.1em;font-family:var(--serif)}
+.howto-steps{margin-top:16px;display:flex;flex-direction:column;gap:13px;overflow-y:auto;scrollbar-width:none}
+.howto-steps::-webkit-scrollbar{display:none}
+.hstep{display:flex;gap:12px;align-items:flex-start}
+.hstep .no{width:26px;height:26px;border-radius:50%;background:linear-gradient(180deg,#cbb079,#a5813f);color:#fff;
+  font-size:12px;display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px}
+.hstep p{font-size:13.5px;line-height:1.8;color:#4a4335}
+.howto .btn{width:100%;height:50px;margin-top:20px;font-size:16px;flex:none}
+
+/* 顶栏右侧小按钮 / 跳过按钮 */
+.top-actions{position:absolute;right:14px;top:18px;display:flex;gap:8px;z-index:8;align-items:center}
+.icon-btn{width:34px;height:34px;border-radius:50%;background:rgba(255,252,244,.92);color:#2b4a74;
+  border:1px solid rgba(170,150,110,.28);display:flex;align-items:center;justify-content:center;font-size:15px}
+.skip-link{font-size:11.5px;color:#8a8070;letter-spacing:.04em;padding:6px 10px;border-radius:999px;
+  background:rgba(255,252,244,.94);border:1px solid rgba(170,150,110,.25)}
+
+/* 立绘姿态变体（同一形象的轻微姿态区分） */
+.portrait.p-welcome{transform:translateX(-50%) scale(1.02)}
+.portrait.p-talk{transform:translateX(-50%) rotate(1.6deg) scale(1.01)}
+.portrait.p-teach{transform:translateX(-50%) scale(1.07) translateX(-6px)}
+.portrait.p-sigh{transform:translateX(-50%) scale(.96) translateY(6px)}
+.portrait.p-invite{transform:translateX(-50%) scale(1.03) translateX(6px)}
+
+/* ---------- 第二关 · 对纹成双（翻牌记忆） ---------- */
+.memo-stage{position:absolute;left:0;right:0;top:92px;bottom:0;padding:15px 16px 18px;
+  display:flex;flex-direction:column;background:linear-gradient(180deg,#f7f0e2,#eee2cb)}
+.memo-stage:before{content:'';position:absolute;inset:12px;border:1px solid rgba(180,150,100,.2);
+  border-radius:14px;pointer-events:none}
+.memo-bar{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;
+  font-size:10.5px;letter-spacing:.12em;color:#8a8170}
+.memo-bar b{font-family:var(--serif);font-size:14px;color:#a08246;letter-spacing:0;margin:0 1px}
+.memo-grid{position:relative;z-index:2;margin-top:15px;display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.mc{position:relative;aspect-ratio:1/1.28;border-radius:11px;padding:0;background:none}
+.mc-in{position:absolute;inset:0;transform-style:preserve-3d;
+  transition:transform .44s cubic-bezier(.3,.8,.3,1)}
+.mc.on .mc-in,.mc.hit .mc-in{transform:rotateY(180deg)}
+.mc-f{position:absolute;inset:0;border-radius:11px;overflow:hidden;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.mc-back{display:flex;align-items:center;justify-content:center;
+  background:
+    radial-gradient(circle at 26% 24%,rgba(255,255,255,.14),transparent 46%),
+    repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 1px,transparent 1px 8px),
+    linear-gradient(152deg,#25456e,#152741 70%,#0f1c2d);
+  box-shadow:0 7px 14px rgba(25,40,62,.26),inset 0 0 0 1px rgba(201,168,106,.36)}
+.mc-back em{font-family:var(--serif);font-style:normal;font-size:19px;color:rgba(233,214,171,.42);
+  text-shadow:0 1px 0 rgba(0,0,0,.4)}
+.mc-front{transform:rotateY(180deg);background:#f5eddc;
+  box-shadow:0 7px 14px rgba(25,40,62,.2),inset 0 0 0 1px rgba(201,168,106,.5)}
+.mc-front img{width:100%;height:100%;object-fit:cover}
+.mc.hit .mc-front{box-shadow:0 0 0 2px rgba(165,129,63,.85),0 6px 14px rgba(150,110,40,.26)}
+.mc.hit:after{content:'';position:absolute;inset:0;border-radius:11px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,238,196,.16),rgba(201,168,106,.1))}
+.mc:not(.on):not(.hit):active .mc-in{transform:rotateY(8deg) scale(.96)}
+.memo-hint{margin-top:auto;padding-top:12px;font-size:10.5px;line-height:1.7;letter-spacing:.03em;
+  color:#8a8170;text-align:center;min-height:34px}
+.mc.hit{animation:hitPop .5s ease-out}
+.memo-demo{display:flex;align-items:center;gap:4px;font-size:10.5px;letter-spacing:.1em;color:#8a6f3f;
+  padding:5px 10px;border-radius:999px;border:1px solid rgba(180,150,100,.55);background:rgba(201,168,106,.2)}
+.memo-demo svg{width:9px;height:9px}
+.memo-demo:active{background:rgba(201,168,106,.34)}
+
+/* ---------- 第二关 · 演示动画 ---------- */
+.mdemo{position:absolute;inset:0;z-index:24;display:flex;align-items:center;justify-content:center;
+  opacity:0;visibility:hidden;transition:.3s}
+.mdemo.on{opacity:1;visibility:visible}
+.mdemo-bd{position:absolute;inset:0;background:rgba(9,16,27,.74)}
+.mdemo-card{position:relative;width:296px;padding:19px 19px 17px;border-radius:20px;
+  background:linear-gradient(180deg,#fdf8ee,#f1e7d2);
+  box-shadow:0 22px 46px rgba(8,14,24,.42),inset 0 0 0 1px rgba(201,168,106,.5);
+  transform:translateY(14px) scale(.97);transition:.34s cubic-bezier(.3,.9,.3,1)}
+.mdemo.on .mdemo-card{transform:none}
+.mdemo-card:before{content:'';position:absolute;inset:7px;border-radius:15px;pointer-events:none;
+  border:1px solid rgba(180,150,100,.26)}
+.mdemo-head{position:relative;display:flex;align-items:center;justify-content:space-between}
+.mdemo-head h3{font-family:var(--serif);font-size:16px;color:#2b4a74;letter-spacing:.1em}
+.mdemo-tag{font-size:9px;letter-spacing:.16em;color:#a08246;padding:3px 8px;border-radius:999px;
+  border:1px solid rgba(180,150,100,.4);background:rgba(201,168,106,.12)}
+.mdemo-board{position:relative;margin-top:17px;display:flex;justify-content:center;gap:11px;height:102px}
+.dc{position:relative;width:76px;aspect-ratio:1/1.28;padding:0;background:none;flex:none}
+.dc-in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .46s cubic-bezier(.3,.8,.3,1)}
+.dc.on .dc-in,.dc.hit .dc-in{transform:rotateY(180deg)}
+.dc-f{position:absolute;inset:0;border-radius:10px;overflow:hidden;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.dc-back{display:flex;align-items:center;justify-content:center;
+  background:
+    radial-gradient(circle at 26% 24%,rgba(255,255,255,.14),transparent 46%),
+    repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 1px,transparent 1px 8px),
+    linear-gradient(152deg,#25456e,#152741 70%,#0f1c2d);
+  box-shadow:0 6px 12px rgba(25,40,62,.24),inset 0 0 0 1px rgba(201,168,106,.36)}
+.dc-back em{font-family:var(--serif);font-style:normal;font-size:17px;color:rgba(233,214,171,.42)}
+.dc-front{transform:rotateY(180deg);background:#f5eddc;
+  box-shadow:0 6px 12px rgba(25,40,62,.2),inset 0 0 0 1px rgba(201,168,106,.5)}
+.dc-front img{width:100%;height:100%;object-fit:cover}
+.dc.hit{animation:hitPop .5s ease-out}
+.dc.hit .dc-front{box-shadow:0 0 0 2px rgba(165,129,63,.9),0 8px 18px rgba(150,110,40,.34)}
+.dc.hit:after{content:'';position:absolute;inset:0;border-radius:10px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,238,196,.18),rgba(201,168,106,.12))}
+.dc.miss{animation:missShake .44s}
+@keyframes hitPop{0%{transform:scale(1)}38%{transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes missShake{0%,100%{transform:translateX(0)}22%{transform:translateX(-4px)}
+  52%{transform:translateX(4px)}78%{transform:translateX(-2px)}}
+.dfinger{position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;opacity:0;z-index:3;
+  pointer-events:none;transition:transform .4s cubic-bezier(.3,.9,.3,1),opacity .26s;
+  background:radial-gradient(circle,rgba(255,248,226,.3),rgba(255,248,226,0) 70%)}
+.dfinger:before{content:'';position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px;
+  border-radius:50%;border:1px solid rgba(255,246,224,.75)}
+.dfinger:after{content:'';position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3.5px;
+  border-radius:50%;background:#fdf6e4;box-shadow:0 0 10px rgba(255,240,200,.85)}
+.mdemo-say{margin-top:15px;min-height:36px;font-size:11.5px;line-height:1.7;letter-spacing:.03em;
+  color:#7c7363;text-align:center}
+.mdemo-foot{margin-top:13px;display:flex;gap:9px}
+.mdemo-again{flex:1;height:44px;border-radius:999px;font-size:13px;letter-spacing:.06em;color:#8a6f3f;
+  border:1px solid rgba(180,150,100,.46);background:rgba(201,168,106,.1)}
+.mdemo-foot .btn{flex:1.2;height:44px;font-size:14px;margin:0}
+
+/* 演示层 · 三套内容切换 */
+.mdemo .dlearn,.mdemo .dboard,.mdemo .dwax,.mdemo .dmatch{display:none}
+.mdemo-card[data-mode="match"] .dmatch{display:flex}
+.mdemo-card[data-mode="memo"] .dboard{display:flex}
+.mdemo-card[data-mode="wax"] .dwax{display:block}
+
+/* 演示② 纹样配对 */
+.dmatch{position:relative;margin-top:16px;height:152px;gap:9px}
+.dm-left{display:flex;flex-direction:column;gap:8px;flex:none}
+.dm-cloth{width:64px;height:68px;padding:0;border-radius:10px;overflow:hidden;background:#e9dcc2;
+  box-shadow:inset 0 0 0 1px rgba(201,168,106,.5);transition:.24s}
+.dm-cloth img{width:100%;height:100%;object-fit:cover;display:block}
+.dm-cloth.sel{box-shadow:0 0 0 2px #a5813f,0 0 15px rgba(190,150,70,.5);transform:scale(.96)}
+.dm-cloth.ok{box-shadow:0 0 0 2px #a5813f,0 0 13px rgba(190,150,70,.45)}
+.dm-cloth.bad{animation:missShake .44s}
+.dm-right{flex:1;display:flex;flex-direction:column;gap:8px}
+.dm-mean{flex:1;border-radius:10px;text-align:left;padding:6px 9px;font-size:10.5px;line-height:1.4;
+  letter-spacing:.02em;color:#5d5648;background:rgba(255,252,244,.94);transition:.24s;
+  box-shadow:inset 0 0 0 1px rgba(180,150,100,.34)}
+.dm-mean i{display:block;font-style:normal;font-size:8.5px;color:#8b7a58;margin-top:3px;letter-spacing:.02em}
+.dm-mean.ok{background:rgba(247,236,208,.98);color:#4a3d22;box-shadow:inset 0 0 0 2px rgba(165,129,63,.82)}
+.dm-mean.bad{animation:missShake .44s}
+
+/* 演示① 认纹 */
+.dlearn{position:relative;margin-top:16px}
+.dl-photo{position:relative;height:146px;border-radius:12px;overflow:hidden;background:#e9dcc2;
+  box-shadow:0 6px 14px rgba(25,40,62,.18),inset 0 0 0 1px rgba(201,168,106,.45)}
+.dl-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.dl-photo.sw img{animation:dlSwap .48s cubic-bezier(.3,.9,.3,1)}
+@keyframes dlSwap{0%{opacity:.25;transform:translateX(22px) scale(1.04)}100%{opacity:1;transform:none}}
+.dl-badge{position:absolute;right:9px;bottom:9px;font-size:9px;letter-spacing:.12em;color:#f7eeda;
+  background:rgba(18,34,56,.62);padding:3px 8px;border-radius:999px}
+.dl-meta{margin-top:11px;display:flex;align-items:center;gap:8px}
+.dl-meta b{font-family:var(--sans);font-size:15.5px;color:#2b4a74;letter-spacing:.08em;font-weight:400}
+.dl-meta i{font-style:normal;font-size:9px;letter-spacing:.1em;color:#8b7a58;padding:3px 7px;border-radius:999px;
+  border:1px solid rgba(180,150,100,.4);background:rgba(201,168,106,.12)}
+.dl-dots{margin-top:10px;display:flex;justify-content:center;gap:5px}
+.dl-dots i{width:5px;height:5px;border-radius:50%;background:rgba(45,84,134,.2);transition:.22s}
+.dl-dots i.on{background:#a5813f;transform:scale(1.45)}
+.dl-next{margin-top:12px;width:100%;height:40px;border-radius:999px;font-size:12.5px;letter-spacing:.12em;
+  color:#f6ecd4;background:linear-gradient(135deg,#315a8c,#183553)}
+.dl-next.press{transform:scale(.96);filter:brightness(1.14)}
+
+/* 演示③ 点蜡 */
+.dwax{position:relative;margin-top:16px;height:150px;border-radius:12px;overflow:hidden;
+  background:repeating-linear-gradient(45deg,rgba(255,255,255,.18) 0 1px,transparent 1px 7px),linear-gradient(180deg,#e8d8b8,#dcc7a0);
+  box-shadow:0 6px 14px rgba(25,40,62,.16),inset 0 0 0 1px rgba(180,150,100,.34);transition:background .6s}
+.dwax.dyed{background:#16304c}
+.dw-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#dwBlue{transition:opacity .8s}
+.dw-track{fill:none;stroke:rgba(104,90,68,.5);stroke-width:1.5;stroke-dasharray:3 4;transition:opacity .5s}
+.dwax.dyed .dw-track{opacity:0}
+.dw-wax{fill:none;stroke:#fffbf0;stroke-width:6.5;stroke-linecap:round;stroke-linejoin:round;
+  filter:drop-shadow(0 2px 2px rgba(108,86,56,.45));transition:stroke .6s}
+.dwax.dyed .dw-wax{stroke:#fdfbf3;filter:drop-shadow(0 0 5px rgba(255,255,255,.4))}
+.dw-cov{position:absolute;left:9px;top:9px;font-size:9.5px;letter-spacing:.1em;color:#8a7a58;
+  background:rgba(255,252,244,.88);padding:3px 8px;border-radius:999px}
+.dwax.dyed .dw-cov{color:#e8dcc0;background:rgba(10,22,36,.55)}
+.dw-dye{position:absolute;right:9px;bottom:9px;height:30px;padding:0 13px;border-radius:999px;font-size:10.5px;
+  letter-spacing:.08em;color:#f2e6cd;background:linear-gradient(135deg,#34597f,#1a2f4c);
+  box-shadow:0 5px 12px rgba(18,32,50,.34);transition:.24s}
+.dw-dye.press{transform:scale(.93);filter:brightness(1.2)}
+
+/* 页面里的「演示」入口 */
+.demo-chip{display:inline-flex;align-items:center;gap:4px;font-size:10px;letter-spacing:.1em;color:#8a6f3f;
+  padding:4px 9px;border-radius:999px;border:1px solid rgba(180,150,100,.5);
+  background:rgba(201,168,106,.16);position:relative;z-index:3}
+.demo-chip svg{width:8px;height:8px}
+.demo-chip:active{background:rgba(201,168,106,.32)}
+.learn-dots{position:relative}
+.learn-dots .demo-chip{position:absolute;right:-4px;top:-6px}
+.cov-row .demo-chip{flex:none;margin-right:9px}
+.cov-row span{flex:1}
+
+/* ---------- 认纹 · 图册 ---------- */
+.learn-wrap{position:absolute;left:0;right:0;top:96px;bottom:14px;padding:0 22px;display:flex;flex-direction:column}
+.learn-photo{position:relative;width:100%;height:292px;border-radius:16px;overflow:hidden;background:#e9dcc2;
+  box-shadow:0 10px 26px rgba(80,64,38,.18);border:1px solid rgba(180,150,100,.22);flex:none}
+.learn-photo img{width:100%;height:100%;object-fit:cover}
+.learn-badge{position:absolute;right:10px;top:10px;padding:4px 10px;border-radius:999px;
+  background:rgba(24,40,66,.72);color:#f1e5c8;font-size:11.5px;letter-spacing:.1em}
+.learn-card{margin-top:13px;padding:13px 15px 15px;border-radius:14px;background:rgba(255,252,244,.95);
+  border:1px solid rgba(180,160,120,.2);box-shadow:0 6px 16px rgba(70,58,35,.08);height:186px;overflow:hidden}
+.learn-card h3{font-size:21px;color:#26446c;letter-spacing:.08em;display:flex;align-items:center;gap:9px}
+.learn-card h3 em{font-style:normal;font-size:10.5px;padding:3px 8px;border-radius:999px;
+  border:1px solid rgba(176,138,75,.45);color:#a08246;letter-spacing:.06em;font-family:var(--sans);font-weight:400}
+.learn-card p{margin-top:9px;font-size:13px;line-height:1.92;color:#6f6656;letter-spacing:.01em;text-align:justify;
+  font-family:var(--sans)}
+.learn-dots{display:flex;justify-content:center;gap:7px;margin-top:12px}
+.learn-dots i{width:7px;height:7px;border-radius:50%;background:rgba(45,84,134,.18);transition:.2s}
+.learn-dots i.on{background:#a5813f;transform:scale(1.3)}
+.learn-btns{display:flex;gap:12px;margin-top:auto;padding-bottom:4px}
+.learn-btns .btn{flex:1;height:50px;font-size:16px;padding:0}
+
+/* ---------- 苗装归位 ---------- */
+.asm-stage.game{background:linear-gradient(180deg,#f6efe1,#eee2cb)}
+.asm-body-wrap.shake{animation:shake .4s}
+.zone{position:absolute;z-index:3;pointer-events:none;border-radius:16px;
+  border:2px solid transparent;transition:border-color .2s,background .2s,box-shadow .2s}
+.zone.hit{border-color:rgba(176,138,75,.55);background:rgba(207,169,106,.16);
+  box-shadow:inset 0 0 20px rgba(207,169,106,.4)}
+.zone.pulse{animation:zpulse 1.1s ease-in-out 3}
+@keyframes zpulse{0%,100%{background:transparent;border-color:transparent}
+  50%{background:rgba(207,169,106,.24);border-color:rgba(176,138,75,.8)}}
+.z-shoulder{left:8%;width:84%;top:15%;height:21%}
+.z-belt{left:20%;width:60%;top:36%;height:14%}
+.z-cuffL{left:0;width:34%;top:24%;height:46%}
+.z-cuffR{right:0;width:34%;top:24%;height:46%}
+.z-skirt{left:4%;width:92%;top:45%;height:53%}
+.asm-parts{display:flex;gap:8px;align-items:center}
+.asm-thumb{width:34px;height:34px;border-radius:9px;background:#f5ecda;border:1px solid rgba(180,150,100,.28);
+  display:flex;align-items:center;justify-content:center;overflow:visible;opacity:.4;transition:.2s}
+.asm-thumb img{width:28px;height:28px;object-fit:contain}
+.asm-thumb.done{opacity:1;border-color:#c9a86a;box-shadow:0 0 0 2px rgba(201,168,106,.22)}
+.asm-thumb.done::after{content:'✓';position:absolute;margin:-30px 0 0 26px;width:15px;height:15px;border-radius:50%;
+  background:linear-gradient(160deg,#cfb27a,#a5813f);color:#fff;font-size:9px;display:flex;align-items:center;justify-content:center}
+.asm-thumb.cur{opacity:1;border-color:#b18a4b;animation:thumbUp 1.5s ease-in-out infinite}
+@keyframes thumbUp{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+</style>
+</head>
+<body>
+<div id="frame">
+
+  <!-- ============ 封面 ============ -->
+  <section class="screen cover on" id="s-cover">
+    <img class="bg" src="assets/texture_s.jpg" alt="">
+    <div class="veil"></div>
+    <div class="inner">
+      <svg class="bfly" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.1">
+        <path d="M31.6 20.5C27.5 13.8 21.6 10 17.6 10.4c-5.6.6-8.6 6.6-6.2 11.4 2.1 4.2 9.2 6.4 16.3 6.1"/>
+        <path d="M32.4 20.5c4.1-6.7 10-10.5 14-10.1 5.6.6 8.6 6.6 6.2 11.4-2.1 4.2-9.2 6.4-16.3 6.1"/>
+        <path d="M26 34.4c-4.4.4-9.6 3.1-10.4 8.3-.9 5.6 4.6 9.4 9.6 7.4 4-1.6 6.6-7.2 7.4-13"/>
+        <path d="M38 34.4c4.4.4 9.6 3.1 10.4 8.3.9 5.6-4.6 9.4-9.6 7.4-4-1.6-6.6-7.2-7.4-13"/>
+        <path d="M32 16.6c-.9 8.6-.9 20.4 0 33"/>
+        <path d="M32 19.4c-1.7-3.6-4.2-6-6-7.6M32 19.4c1.7-3.6 4.2-6 6-7.6"/>
+        <circle cx="20.8" cy="20.6" r="2.9"/><circle cx="43.2" cy="20.6" r="2.9"/>
+        <circle cx="21.6" cy="42.4" r="2.1"/><circle cx="42.4" cy="42.4" r="2.1"/>
+      </svg>
+      <h1>蓝纹记</h1>
+      <p class="sub">— 文山苗族蜡染传习工坊 —</p>
+      <div class="orn"><span></span><i></i><span></span></div>
+      <p class="poem">蜡染布上每一道纹路<br>就是苗族人的无字史书<br>山河、迁徙、期盼<br>都藏在靛蓝与米白之间</p>
+    </div>
+    <button class="btn gold enter" id="btnEnter">推开门</button>
+    <p class="hint">探访者 · 请进</p>
+    <p class="footer-mark">非物质文化遗产 · 苗族蜡染技艺</p>
+  </section>
+
+  <!-- ============ 剧情 ============ -->
+  <section class="screen story" id="s-story">
+    <img class="bg" src="assets/workshop_s.jpg" alt="">
+    <div class="veil"></div>
+    <button class="chip" id="btnArchive1">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>图鉴
+    </button>
+    <img class="portrait" id="portrait" src="assets/houyan_s.png" alt="">
+    <div class="dlg">
+      <div class="dname"><i></i><span id="dname">侯燕</span><em class="d-badge" id="dBadge">手艺传承人</em></div>
+      <p class="dtext" id="dtext"></p>
+      <div class="dnext">点击继续 ▸</div>
+    </div>
+  </section>
+
+  <!-- ============ 染坊 hub ============ -->
+  <section class="screen hub" id="s-hub">
+    <img class="bg" src="assets/workshop_s.jpg" alt="">
+    <div class="veil"></div>
+    <img class="grain" src="assets/texture_s.jpg" alt="">
+    <div class="hub-frame"></div>
+    <button class="chip hub-chip" id="btnArchive2">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>图鉴
+    </button>
+    <div class="hub-scroll">
+    <div class="hub-head">
+      <p class="kicker"><i></i>文山苗寨 · 侯燕的蜡染工坊<i class="r"></i></p>
+      <div class="hub-title"><h2>染坊</h2><span class="seal">侯燕</span></div>
+      <p class="hub-tag">蜡刀蘸蜂蜡，一块白布走完三道工序</p>
+    </div>
+    <div class="hsec"><span>三道工序</span><i></i><em id="hubCount">0 / 3</em></div>
+    <div class="tasks" id="taskList"></div>
+    <div class="hub-panel">
+      <p class="hp-label">工坊进度</p>
+      <div class="progress-dots" id="dots"></div>
+      <div class="hub-bar"><i id="hubBarFill"></i></div>
+      <p class="hub-stat" id="hubStat"></p>
+    </div>
+    <div class="hsec"><span>纹样图谱</span><i></i><em>八组</em></div>
+    <div class="hub-atlas">
+      <div class="atl-grid" id="hubAtlas"></div>
+      <button class="atl-more" id="btnAtlasMore">翻看图鉴全书 ›</button>
+    </div>
+    <p class="hub-quote">“一蜡一靛，纹样就留在布里了。”<em>侯燕 · 靛蓝工坊</em></p>
+    <div class="hub-cta" id="hubCta"></div>
+    <p class="hub-foot">非物质文化遗产 · 苗族蜡染技艺</p>
+    </div>
+    <div class="hub-fade"></div>
+    <div class="toast" id="hubToast"></div>
+  </section>
+
+  <!-- ============ 认纹 · 图册（先认识，再配对） ============ -->
+  <section class="screen paper" id="s-learn">
+    <div class="topbar">
+      <button class="back" data-back="hub">‹</button>
+      <h2>认纹</h2>
+      <p>先认一认这八种纹样</p>
+      <div class="top-actions">
+        <button class="skip-link" id="btnSkipLearn">直接配对</button>
+      </div>
+    </div>
+    <div class="learn-wrap">
+      <div class="learn-photo">
+        <img id="learnImg" src="assets/p_zigzag_s.jpg" alt="">
+        <span class="learn-badge" id="learnBadge">1 / 8</span>
+      </div>
+      <div class="learn-card">
+        <h3><span id="learnName">锯齿纹</span><em id="learnTag">几何纹</em></h3>
+        <p id="learnDesc"></p>
+      </div>
+      <div class="learn-dots" id="learnDots"></div>
+      <div class="learn-btns">
+        <button class="btn ghost" id="btnLearnPrev">上一幅</button>
+        <button class="btn primary" id="btnLearnNext">下一幅</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 纹样配对 ============ -->
+  <section class="screen paper" id="s-match">
+    <div class="topbar">
+      <button class="back" data-back="hub">‹</button>
+      <h2>纹样配对</h2>
+      <p>先点布片，再点含义</p>
+      <div class="top-actions">
+        <button class="skip-link" id="btnSkipMatch">跳过</button>
+        <button class="icon-btn" id="matchHowto" aria-label="玩法说明">?</button>
+      </div>
+    </div>
+    <div class="round-tag" id="roundTag"><i></i><span>第一组 · 4 纹样</span></div>
+    <div class="match-body">
+      <div class="m-left" id="mLeft"></div>
+      <div class="m-right" id="mRight"></div>
+    </div>
+    <div class="match-foot">
+      <button class="demo-chip" id="matchDemo"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z"/></svg>演示</button>
+      <span class="mhint" id="mHint">先点左边的一个纹样</span>
+      <span class="mscore">得分 <b id="mScore">0</b></span>
+    </div>
+    <div class="toast" id="matchToast"></div>
+  </section>
+
+  <!-- ============ 纹样识别成功 ============ -->
+  <section class="screen result2" id="s-mres">
+    <img class="bg" src="assets/texture_s.jpg" alt="">
+    <div class="veil"></div>
+    <div class="inner">
+      <svg class="bfly" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.1">
+        <path d="M31.6 20.5C27.5 13.8 21.6 10 17.6 10.4c-5.6.6-8.6 6.6-6.2 11.4 2.1 4.2 9.2 6.4 16.3 6.1"/>
+        <path d="M32.4 20.5c4.1-6.7 10-10.5 14-10.1 5.6.6 8.6 6.6 6.2 11.4-2.1 4.2-9.2 6.4-16.3 6.1"/>
+        <path d="M26 34.4c-4.4.4-9.6 3.1-10.4 8.3-.9 5.6 4.6 9.4 9.6 7.4 4-1.6 6.6-7.2 7.4-13"/>
+        <path d="M38 34.4c4.4.4 9.6 3.1 10.4 8.3.9 5.6-4.6 9.4-9.6 7.4-4-1.6-6.6-7.2-7.4-13"/>
+        <path d="M32 16.6c-.9 8.6-.9 20.4 0 33"/>
+        <path d="M32 19.4c-1.7-3.6-4.2-6-6-7.6M32 19.4c1.7-3.6 4.2-6 6-7.6"/>
+        <circle cx="20.8" cy="20.6" r="2.9"/><circle cx="43.2" cy="20.6" r="2.9"/>
+        <circle cx="21.6" cy="42.4" r="2.1"/><circle cx="42.4" cy="42.4" r="2.1"/>
+      </svg>
+      <h1>纹样识别成功</h1>
+      <p class="sub">8 组纹样已收入图鉴</p>
+      <div class="score-pill">得分：<b id="mresScore">80</b></div>
+    </div>
+    <p class="body">从几何的骨架，到蝴蝶、鱼、鸟、蕨菜，<br>你已经读懂了苗族人藏在布上的话。<br><span id="mresAtlas" style="color:#e5c98e;text-decoration:underline;text-underline-offset:4px;pointer-events:auto">翻看图鉴 ›</span></p>
+    <button class="btn gold" id="btnMresBack">返回染坊</button>
+  </section>
+
+  <!-- ============ 识别成功后 · 剧情三页（统一工坊背景与侯燕立绘） ============ -->
+  <section class="screen story" id="s-bridge">
+    <img class="bg" src="assets/workshop_s.jpg" alt="">
+    <div class="veil"></div>
+    <img class="portrait" id="bridgePortrait" src="assets/pose_talk.png" alt="">
+    <div class="dlg">
+      <div class="dname"><i></i><span>侯燕</span><em class="d-badge">手艺传承人</em></div>
+      <p class="dtext" id="bridgeText"></p>
+      <div class="dnext" id="bridgeNext">点击继续 ▸</div>
+    </div>
+  </section>
+
+  <!-- ============ 第二关：对纹成双（翻牌记忆配对） ============ -->
+  <section class="screen paper" id="s-asm">
+    <div class="topbar" style="height:92px">
+      <h2>对纹成双</h2>
+      <p>翻开两张，配成一对</p>
+      <button class="back" data-back="hub" style="top:26px">‹</button>
+      <div class="top-actions">
+        <button class="skip-link" id="btnSkipAsm">跳过</button>
+        <button class="icon-btn" id="asmHowto" aria-label="玩法说明">?</button>
+      </div>
+    </div>
+    <div class="memo-stage">
+      <div class="memo-bar">
+        <span id="memoStat">已配对 <b>0</b> / 8</span>
+        <span id="memoMoves">翻牌 0 次</span>
+        <button class="memo-demo" id="asmDemo"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z"/></svg>演示</button>
+      </div>
+      <div class="memo-grid" id="memoGrid"></div>
+      <p class="memo-hint" id="memoHint">苗绣不画稿，纹样全记在心里——翻开两张，找出同一对。</p>
+    </div>
+    <div class="toast" id="asmToast"></div>
+  </section>
+
+  <!-- ============ 第二关完成 ============ -->
+  <section class="screen result2" id="s-ares">
+    <img class="bg" src="assets/texture_s.jpg" alt="">
+    <div class="veil"></div>
+    <div class="inner">
+      <svg class="bfly" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.1">
+        <path d="M31.6 20.5C27.5 13.8 21.6 10 17.6 10.4c-5.6.6-8.6 6.6-6.2 11.4 2.1 4.2 9.2 6.4 16.3 6.1"/>
+        <path d="M32.4 20.5c4.1-6.7 10-10.5 14-10.1 5.6.6 8.6 6.6 6.2 11.4-2.1 4.2-9.2 6.4-16.3 6.1"/>
+        <path d="M26 34.4c-4.4.4-9.6 3.1-10.4 8.3-.9 5.6 4.6 9.4 9.6 7.4 4-1.6 6.6-7.2 7.4-13"/>
+        <path d="M38 34.4c4.4.4 9.6 3.1 10.4 8.3.9 5.6-4.6 9.4-9.6 7.4-4-1.6-6.6-7.2-7.4-13"/>
+        <path d="M32 16.6c-.9 8.6-.9 20.4 0 33"/>
+        <path d="M32 19.4c-1.7-3.6-4.2-6-6-7.6M32 19.4c1.7-3.6 4.2-6 6-7.6"/>
+        <circle cx="20.8" cy="20.6" r="2.9"/><circle cx="43.2" cy="20.6" r="2.9"/>
+        <circle cx="21.6" cy="42.4" r="2.1"/><circle cx="42.4" cy="42.4" r="2.1"/>
+      </svg>
+      <h1>纹样都配齐了</h1>
+      <p class="sub" id="aresSub">十六张牌，八对纹样</p>
+    </div>
+    <p class="body" style="top:356px;bottom:auto;left:34px;right:34px">苗绣老辈人不画稿：花样不落纸，<br>娘教女、婆教媳，一根线接一根线地记。<br>八种纹样翻过一遍，<br>这块布上的话，你就听懂了小半。</p>
+    <button class="btn gold" id="btnAresBack">返回染坊</button>
+  </section>
+
+  <!-- ============ 对纹成双完成后 · 剧情三页（统一工坊背景与侯燕立绘） ============ -->
+  <section class="screen story" id="s-bridge2">
+    <img class="bg" src="assets/workshop_s.jpg" alt="">
+    <div class="veil"></div>
+    <img class="portrait" id="bridge2Portrait" src="assets/pose_talk.png" alt="">
+    <div class="dlg">
+      <div class="dname"><i></i><span>侯燕</span><em class="d-badge">手艺传承人</em></div>
+      <p class="dtext" id="bridge2Text"></p>
+      <div class="dnext" id="bridge2Next">点击继续 ▸</div>
+    </div>
+  </section>
+
+  <!-- ============ 选纹样 ============ -->
+  <section class="screen paper" id="s-pick">
+    <div class="topbar">
+      <button class="back" data-back="hub">‹</button>
+      <h2>蜡刀点蜡</h2>
+      <p>选一个纹样来画</p>
+    </div>
+    <div class="pick-list" id="pickList"></div>
+  </section>
+
+  <!-- ============ 纹样大图 · 详情 ============ -->
+  <div class="pbox" id="pbox">
+    <div class="pbox-card">
+      <button class="round-x" id="pboxClose">×</button>
+      <div class="pb-photo"><img id="pboxImg" src="assets/p_zigzag_s.jpg" alt=""></div>
+      <div class="pb-txt">
+        <div class="pb-top"><h3 id="pboxName">锯齿纹</h3><em id="pboxTag">几何纹</em>
+          <button class="pb-snd" id="pboxSnd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9.5h3l4-3.5v12l-4-3.5H4z"/><path d="M15.5 8.6a4.6 4.6 0 0 1 0 6.8"/></svg>听讲解</button>
+        </div>
+        <p id="pboxDesc"></p>
+      </div>
+      <button class="btn gold" id="pboxGo">用这个纹样点蜡</button>
+    </div>
+  </div>
+
+  <!-- ============ 点蜡作画 ============ -->
+  <section class="screen paper" id="s-draw">
+    <div class="topbar">
+      <button class="back" data-back="pick">‹</button>
+      <h2>点蜡作画</h2>
+      <p id="waxPatName">十字纹</p>
+      <div class="top-actions">
+        <button class="skip-link" id="btnSkipWax">跳过</button>
+        <button class="icon-btn" id="drawHowto" aria-label="玩法说明">?</button>
+      </div>
+    </div>
+    <div class="wax-wrap">
+      <canvas id="waxCanvas"></canvas>
+      <div class="wax-toast" id="waxToast"></div>
+    </div>
+    <div class="wax-panel">
+      <div class="cov-row"><button class="demo-chip" id="waxDemo"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z"/></svg>演示</button><span>蜡线覆盖度</span><b id="covVal">0%</b></div>
+      <div class="bar"><i id="covBar"></i></div>
+      <p class="wax-hint">用手指沿着虚线描蜡，画出完整的纹样。蜂蜡覆盖的地方，染完会留白成花纹。</p>
+      <div class="btn-row">
+        <button class="btn ghost" id="btnRedraw">重画</button>
+        <button class="btn primary" id="btnDye" disabled>入缸染色</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 染色 / 脱蜡 ============ -->
+  <section class="screen paper" id="s-dye">
+    <div class="topbar">
+      <h2 id="dyeTitle">入缸染色</h2>
+      <p id="dyePat">十字纹</p>
+    </div>
+    <div class="cloth-wrap"><canvas id="dyeCanvas"></canvas></div>
+    <div class="toast" id="dyeToast" style="bottom:auto;top:250px;background:rgba(28,48,78,.86);font-size:14px">靛蓝浸染中 ···</div>
+    <p class="dye-note" id="dyeNote">布入靛缸，蜂蜡护住的地方，染不上色。</p>
+    <div class="dye-steps" id="dyeSteps">
+      <div class="dstep" data-k="0"><i>1</i>点蜡</div>
+      <div class="dstep on" data-k="1"><i>2</i>染色</div>
+      <div class="dstep" data-k="2"><i>3</i>脱蜡</div>
+      <div class="dstep" data-k="3"><i>4</i>成品</div>
+    </div>
+  </section>
+
+  <!-- ============ 成品 ============ -->
+  <section class="screen dark" id="s-res">
+    <div class="res-head"><h2>完成</h2></div>
+    <div class="frame"><canvas id="resCanvas"></canvas></div>
+    <p class="res-text">你看着布上是花纹，每一道都是独一无二的。<br>这就是手工蜡染最珍贵的地方——<em>千人千面，每一件都是孤品。</em></p>
+    <div class="gold-steps">
+      <div class="gstep"><i>1</i>点蜡</div>
+      <div class="gstep"><i>2</i>染色</div>
+      <div class="gstep"><i>3</i>脱蜡</div>
+      <div class="gstep"><i>4</i>成品</div>
+    </div>
+    <button class="btn gold res-btn" id="btnResBack">返回染坊</button>
+  </section>
+
+  <!-- ============ 通关 ============ -->
+  <section class="screen final" id="s-final">
+    <img class="bg" src="assets/texture_s.jpg" alt="">
+    <div class="veil"></div>
+    <div class="fin-card">
+      <svg class="bfly" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.1">
+        <path d="M31.6 20.5C27.5 13.8 21.6 10 17.6 10.4c-5.6.6-8.6 6.6-6.2 11.4 2.1 4.2 9.2 6.4 16.3 6.1"/>
+        <path d="M32.4 20.5c4.1-6.7 10-10.5 14-10.1 5.6.6 8.6 6.6 6.2 11.4-2.1 4.2-9.2 6.4-16.3 6.1"/>
+        <path d="M26 34.4c-4.4.4-9.6 3.1-10.4 8.3-.9 5.6 4.6 9.4 9.6 7.4 4-1.6 6.6-7.2 7.4-13"/>
+        <path d="M38 34.4c4.4.4 9.6 3.1 10.4 8.3.9 5.6-4.6 9.4-9.6 7.4-4-1.6-6.6-7.2-7.4-13"/>
+        <path d="M32 16.6c-.9 8.6-.9 20.4 0 33"/>
+        <path d="M32 19.4c-1.7-3.6-4.2-6-6-7.6M32 19.4c1.7-3.6 4.2-6 6-7.6"/>
+        <circle cx="20.8" cy="20.6" r="2.9"/><circle cx="43.2" cy="20.6" r="2.9"/>
+        <circle cx="21.6" cy="42.4" r="2.1"/><circle cx="42.4" cy="42.4" r="2.1"/>
+      </svg>
+      <h1>蓝纹记 · 通关</h1>
+      <p class="fin-sub">文山苗族蜡染传习工坊</p>
+      <div class="fin-score"><b id="finScore">100</b><span>总得分</span></div>
+      <div class="fin-line"></div>
+      <p class="fin-text">三项体验全部完成。<br>你已经把苗族人穿在身上的<br>无字史书，读完了第一页。</p>
+      <div class="fin-tags"><span>纹样知识</span><span>纹样记忆</span><span>蜡染工序</span></div>
+      <button class="btn gold" id="btnAgain">再探一次</button>
+    </div>
+  </section>
+
+  <!-- ============ 图鉴 · 传承之书 ============ -->
+  <section class="screen codex" id="s-codex">
+    <div class="cx-top">
+      <button class="back light" id="cxBack">‹</button>
+      <h2>图鉴</h2>
+    </div>
+    <div class="cx-scroll" id="cxScroll">
+      <div class="cx-hero">
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.1">
+          <path d="M31.6 20.5C27.5 13.8 21.6 10 17.6 10.4c-5.6.6-8.6 6.6-6.2 11.4 2.1 4.2 9.2 6.4 16.3 6.1"/>
+          <path d="M32.4 20.5c4.1-6.7 10-10.5 14-10.1 5.6.6 8.6 6.6 6.2 11.4-2.1 4.2-9.2 6.4-16.3 6.1"/>
+          <path d="M26 34.4c-4.4.4-9.6 3.1-10.4 8.3-.9 5.6 4.6 9.4 9.6 7.4 4-1.6 6.6-7.2 7.4-13"/>
+          <path d="M38 34.4c4.4.4 9.6 3.1 10.4 8.3.9 5.6-4.6 9.4-9.6 7.4-4-1.6-6.6-7.2-7.4-13"/>
+          <path d="M32 16.6c-.9 8.6-.9 20.4 0 33"/>
+          <circle cx="20.8" cy="20.6" r="2.9"/><circle cx="43.2" cy="20.6" r="2.9"/>
+          <circle cx="21.6" cy="42.4" r="2.1"/><circle cx="42.4" cy="42.4" r="2.1"/>
+        </svg>
+        <h1>传承之书</h1>
+        <p>蓝白之间 · 山河故人</p>
+      </div>
+      <div class="cx-tabs">
+        <button class="cx-tab on" data-tab="story">传承故事</button>
+        <button class="cx-tab" data-tab="pat">纹样全集</button>
+      </div>
+      <div class="cx-pane on" id="paneStory"></div>
+      <div class="cx-pane" id="panePat"></div>
+    </div>
+    <div class="toast" id="cxToast" style="bottom:74px"></div>
+  </section>
+
+  <!-- 绣坊实景大图 -->
+  <div class="refbox" id="refbox">
+    <div class="rb-card">
+      <img src="assets/asm_ref_s.jpg" alt="">
+      <p>侯燕在靓麻窝手工绣坊的货架前展示手工绣片。货架按色系码放着成卷的服装辅料，镜头、补光灯与手机支架就摆在手边——选品、讲解、接单，都在这一间屋里完成。</p>
+      <button class="round-x rb-x" id="refClose">×</button>
+    </div>
+  </div>
+
+  <!-- 分环节演示动画：认纹 / 对纹成双 / 点蜡 -->
+  <div class="mdemo" id="mdemo">
+    <div class="mdemo-bd" id="mdemoBd"></div>
+    <div class="mdemo-card" id="mdemoCard" data-mode="memo">
+      <div class="mdemo-head"><h3 id="mdemoTitle">对纹成双</h3><span class="mdemo-tag">演示</span></div>
+
+      <!-- ② 对纹成双 -->
+      <div class="mdemo-board dboard" id="dboard">
+        <button class="dc"><span class="dc-in"><span class="dc-f dc-back"><em>蜡</em></span><span class="dc-f dc-front"><img src="assets/p_zigzag_s.jpg" alt=""></span></span></button>
+        <button class="dc"><span class="dc-in"><span class="dc-f dc-back"><em>蜡</em></span><span class="dc-f dc-front"><img src="assets/p_cross_s.jpg" alt=""></span></span></button>
+        <button class="dc"><span class="dc-in"><span class="dc-f dc-back"><em>蜡</em></span><span class="dc-f dc-front"><img src="assets/p_zigzag_s.jpg" alt=""></span></span></button>
+        <i class="dfinger" id="dfinger"></i>
+      </div>
+
+      <!-- ③ 点蜡作画 -->
+      <div class="dwax" id="dwax">
+        <svg class="dw-svg" viewBox="0 0 220 132" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="dwGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#2d5179"/><stop offset=".52" stop-color="#1b3556"/>
+              <stop offset="1" stop-color="#101f34"/>
+            </linearGradient>
+          </defs>
+          <rect id="dwBlue" x="0" y="0" width="220" height="132" fill="url(#dwGrad)" opacity="0"/>
+          <path class="dw-track" d="M14 98 L38 54 L62 98 L86 54 L110 98 L134 54 L158 98 L182 54 L206 98"/>
+          <path class="dw-wax" id="dwWax" d="M14 98 L38 54 L62 98 L86 54 L110 98 L134 54 L158 98 L182 54 L206 98"/>
+        </svg>
+        <span class="dw-cov" id="dwCov">0%</span>
+        <button class="dw-dye" id="dwDye">入缸染色</button>
+        <i class="dfinger" id="dwFinger"></i>
+      </div>
+
+      <!-- ④ 纹样配对 -->
+      <div class="dmatch" id="dmatch">
+        <div class="dm-left">
+          <button class="dm-cloth"><img src="assets/p_zigzag_s.jpg" alt=""></button>
+          <button class="dm-cloth"><img src="assets/p_cross_s.jpg" alt=""></button>
+        </div>
+        <div class="dm-right">
+          <button class="dm-mean">连续三角折线<i>收边 · 裙边齿牙</i></button>
+          <button class="dm-mean">十字菱形骨架<i>肩片 · 腰带 · 袖口</i></button>
+        </div>
+        <i class="dfinger" id="dmFinger"></i>
+      </div>
+
+      <p class="mdemo-say" id="mdemoSay">两张一样的纹样，才算一对</p>
+      <div class="mdemo-foot">
+        <button class="mdemo-again" id="mdemoAgain">再看一遍</button>
+        <button class="btn primary" id="mdemoOk">开始配对</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 玩法说明通用弹窗 -->
+  <div class="howto" id="howtoModal">
+    <div class="howto-bd" id="howtoBd"></div>
+    <div class="howto-card">
+      <div class="howto-head"><h3 id="howtoTitle"></h3><button class="round-x" id="howtoClose">×</button></div>
+      <div class="howto-steps" id="howtoSteps"></div>
+      <button class="btn primary" id="howtoOk">开始体验</button>
+    </div>
+  </div>
+
+  <!-- 纹样详情弹层（图鉴 / 配对通用） -->
+  <div class="sheet" id="patSheet">
+    <div class="sh-head">
+      <span class="sh-title" id="psTitle">纹样详解</span>
+      <button class="round-x" id="psClose">×</button>
+    </div>
+    <div class="sh-body">
+      <img id="psImg" src="" alt="">
+      <div class="sh-txt"><h4 id="psName"></h4><p id="psDesc"></p></div>
+    </div>
+    <p class="sh-note" id="psNote">未收录 · 先预览，配对成功后正式收入图鉴</p>
+    <button class="btn primary" id="psOk">知道了</button>
+  </div>
+
+  <button class="snd" id="sndBtn" aria-label="声音开关">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M4 9.5h3l4-3.5v12l-4-3.5H4z"/><path d="M15.5 8.6a4.6 4.6 0 0 1 0 6.8"/><path d="M18 6.2a8 8 0 0 1 0 11.6"/>
+    </svg>
+  </button>
+
+</div>
+
+<script>
+(function(){
+  'use strict';
+  const q = s => document.querySelector(s);
+  const qa = location.hash.indexOf('#qa-') === 0 ? location.hash.slice(4) : '';
+
+  /* ---------------- 舞台缩放 ---------------- */
+  const frame = q('#frame');
+  function fit(){
+    const s = Math.min(window.innerWidth / 375, window.innerHeight / 724);
+    frame.style.transform = 'translate(-50%,-50%) scale(' + s + ')';
+    frame.style.borderRadius = s > 0.98 ? '0' : '14px';
+  }
+  window.addEventListener('resize', fit); fit();
+
+  /* ---------------- 屏幕切换 ---------------- */
+  const screens = Array.from(document.querySelectorAll('.screen'));
+  function go(id){
+    screens.forEach(sc => sc.classList.toggle('on', sc.id === 's-' + id));
+    const hs = document.querySelector('.hub-scroll');
+    if(hs && id === 'hub') hs.scrollTop = 0;
+    hubChrome(true);
+  }
+  /* 目录页滚动时，顶部「图鉴」与静音按钮淡出，避免压住布牌 */
+  function hubChrome(on){
+    const c = q('#btnArchive2'), s = q('#sndBtn');
+    if(c){ c.style.opacity = on ? '1' : '0'; c.style.pointerEvents = on ? 'auto' : 'none'; }
+    if(s) s.style.opacity = on ? '1' : '0';
+  }
+
+  /* ---------------- 数据 ---------------- */
+  const PATTERNS = [
+    {id:'zig',    name:'锯齿纹',  short:'锯齿纹', img:'assets/p_zigzag_s.jpg', audio:'assets/vp_zig_s.wav', round:0,
+     desc:'连续三角折线，常与十字交叉纹嵌套成骨架，多用于裙边、袖口收边。',
+     full:'由连续三角折线首尾相接而成，像山峦起伏，也像布边收紧的齿牙。常与十字交叉纹嵌套成骨架，多用于裙边、袖口与头帕收边，是文山蜡染里最基础的几何边饰之一。'},
+    {id:'cross',  name:'十字交叉纹', short:'十字纹', img:'assets/p_cross_s.jpg', audio:'assets/vp_cross_s.wav', round:0,
+     desc:'以十字与菱形作骨架，交叉点常与“点”结合，是文山服饰最常见的几何底纹。',
+     full:'以十字与菱形为骨架，交叉点常点缀圆点，结构方正稳重。它是文山苗族服饰上最常见的几何底纹，肩片、腰带、袖口都能见到，起到分割画面、固定构图的作用。'},
+    {id:'band',   name:'带状纹',  short:'带状纹', img:'assets/p_band_s.jpg', audio:'assets/vp_band_s.wav', round:0,
+     desc:'以横向或纵向的条带分割画面、承托其他母题，在百褶裙的横向分层中承担“界格”。',
+     full:'以横向或纵向的条带把画面分层、分段，承托蝴蝶、鱼、鸟等其他母题。在百褶裙的横向分层中，带状纹承担“界格”功能，让上下纹样各居其位、条理清楚。'},
+    {id:'circle', name:'圆圈与点组合纹', short:'圆点组合纹', img:'assets/p_circle_s.jpg', audio:'assets/vp_circle_s.wav', round:0,
+     desc:'以圆圈为主体、点作填充或边界，单列成“点—圆组合类”，突出地方性。',
+     full:'以圆圈为主体，圆点作填充或边界，圆圈套圆点、圆点连圆圈，节奏圆润活泼。这类纹样单列成“点—圆组合类”，地方特色鲜明，常见于袖口与衣摆边角。'},
+    {id:'bfly',   name:'蝴蝶纹', short:'蝴蝶纹', img:'assets/p_bfly_s.jpg', audio:'assets/vp_bfly_s.wav', round:1,
+     desc:'苗族的始祖图腾，象征繁衍与庇佑，翅上常以点阵、卷草填满，多作盛装主纹。',
+     full:'蝴蝶是苗族的始祖图腾之一，象征繁衍、庇佑与美好。翅面常以点阵、卷草填满，造型饱满对称，多用作盛装主纹，绣在肩片与裙摆最显眼的位置。'},
+    {id:'fish',   name:'鱼纹', short:'鱼纹', img:'assets/p_fish_s.jpg', audio:'assets/vp_fish_s.wav', round:1,
+     desc:'多子多福、年年有余。鱼身用密集点阵与鳞弧填充，常成双相对，配水波圆点。',
+     full:'取“多子多福、年年有余”之意。鱼身用密集点阵与鳞弧填充，常成双相对、配水波圆点，线条灵动。鱼纹也寄托着对丰收与家族兴旺的期盼。'},
+    {id:'bird',   name:'鸟纹', short:'鸟纹', img:'assets/p_bird_s.jpg', audio:'assets/vp_bird_s.wav', round:1,
+     desc:'记迁徙、也报春。长尾舒展，羽翼以弧形排线填充，多与卷草小花同框。',
+     full:'鸟记迁徙，也报春来。长尾舒展，羽翼以弧形排线填充，常与卷草小花同框。在苗族口述记忆里，飞鸟曾指引祖先翻越山岭，因此鸟纹也带着方向与故乡的意味。'},
+    {id:'fern',   name:'蕨菜纹', short:'蕨菜纹', img:'assets/p_fern_s.jpg', audio:'assets/vp_fern_s.wav', round:1,
+     desc:'取蕨芽卷曲之形，寓生生不息。绣娘把山里的蕨菜、八角抽象成纹，绣进衣角。',
+     full:'取蕨芽卷曲之形，嫩芽抽枝、生生不息。绣娘把山里常见的蕨菜、八角抽象成纹，绣进衣角与裙摆，既是山野记忆，也是对生命繁茂的祝愿。'}
+  ];
+  const ROUNDS = [PATTERNS.filter(p => p.round === 0), PATTERNS.filter(p => p.round === 1)];
+
+  const S = {
+    learned:false, matchDone:false, asmDone:false, waxDone:false,
+    mScore:0, waxPattern:'cross', cov:0, placed:{}
+  };
+
+  const toast = (el, txt, ms) => {
+    el.textContent = txt; el.classList.add('show');
+    clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), ms || 1900);
+  };
+
+  /* ================= 背景乐：内嵌《As Lovely as You》循环低音量播放，复用全局静音开关 ================= */
+  const Sound = (function(){
+    let bgm = null, on = true;
+    function ensure(){
+      if(bgm) return bgm;
+      try{
+        bgm = new Audio('assets/bgm_low.mp3');
+        bgm.loop = true;
+        bgm.volume = 1;
+        bgm.preload = 'auto';
+      }catch(e){ bgm = null; }
+      return bgm;
+    }
+    function start(){
+      const a = ensure();
+      if(!a) return;
+      if(on) a.play().catch(()=>{});
+    }
+    return {
+      unlock(){ start(); },
+      isOn(){ return on; },
+      toggle(){
+        on = !on;
+        const a = ensure();
+        if(a){
+          if(on){ a.volume = 1; a.play().catch(()=>{}); }
+          else { a.pause(); }
+        }
+        return on;
+      }
+    };
+  })();
+  /* 交互音效保持关闭：保留同名空函数，避免改动全站调用点 */
+  const SFX = { tick(){}, select(){}, ok(){}, no(){}, unlock(){}, place(){}, brush(){}, water(){}, boil(){}, win(){}, enter(){} };
+  /* 台词配音：复用全局静音开关，切页/换句时停掉上一段 */
+  const Voice = (function(){
+    let cur = null;
+    const RATE = 1.12;   /* 语速：1.0 为原速，1.12 略快，保证吐字清晰 */
+    function stop(){ if(cur){ try{ cur.pause(); cur.currentTime = 0; }catch(e){} cur = null; } }
+    function play(src){
+      stop();
+      if(!src || !Sound.isOn()) return;
+      try{
+        cur = new Audio(src);
+        cur.playbackRate = RATE;
+        cur.preservesPitch = true;
+        cur.mozPreservesPitch = true;
+        cur.webkitPreservesPitch = true;
+        cur.play().catch(()=>{});
+      }catch(e){}
+    }
+    return { play, stop };
+  })();
+  document.addEventListener('pointerdown', function firstTouch(){
+    Sound.unlock();
+    document.removeEventListener('pointerdown', firstTouch, true);
+  }, true);
+  q('#sndBtn').addEventListener('click', e => {
+    e.stopPropagation();
+    const on = Sound.toggle();
+    q('#sndBtn').classList.toggle('off', !on);
+    if(on) Sound.unlock(); else Voice.stop();
+  });
+
+  /* ---------------- 玩法说明通用弹窗 ---------------- */
+  const HOWTO = {
+    match:{ title:'纹样配对 · 玩法', steps:[
+      '左侧是 4 块蜡染布片，右侧是它们对应的纹样含义。',
+      '先点选左边一块布片，再点右边你认为对应的含义卡片。',
+      '配对正确得 10 分；选错会提示，可继续尝试，不扣分。',
+      '两轮共 8 组纹样，全部对上即完成第一关。'
+    ]},
+    learn:{ title:'认纹 · 玩法', steps:[
+      '八种纹样会一幅一幅展开，看图、看名字，也听一段它的来历。',
+      '点“下一幅”继续，点“上一幅”回看，右下角有进度点。',
+      '八幅看完点“开始配对”，用刚认的纹样去配布片。'
+    ]},
+    asm:{ title:'对纹成双 · 玩法', steps:[
+      '十六张牌正面朝下，背上是同一块靛蓝布；八种纹样各有一对。',
+      '点一张牌翻开，再点另一张：纹样一样就配成一对，留在桌上；不一样会翻回去。',
+      '一共八对，全部配上就完成这一关，翻牌次数越少越省事。',
+      '小提示：苗绣不画稿，纹样全靠口传心记——记住位置，就像绣娘记住花样。'
+    ]},
+    wax:{ title:'蜡刀点蜡 · 玩法', steps:[
+      '画布上是虚线样稿，用手指（或鼠标）沿着虚线描蜡，蜂蜡会在布上画出蜡线。',
+      '蜡线覆盖度达到 82% 后，即可点击“入缸染色”；画错了可以点“重画”。',
+      '蜂蜡护住的地方染不上色，脱蜡之后就会留白成花纹。'
+    ]}
+  };
+  const howtoShown = {};
+  const demoShown = {};
+  function openHowto(key){
+    const h = HOWTO[key]; if(!h) return;
+    q('#howtoTitle').textContent = h.title;
+    q('#howtoSteps').innerHTML = h.steps.map((s, i) =>
+      '<div class="hstep"><span class="no">' + (i + 1) + '</span><p>' + s + '</p></div>').join('');
+    q('#howtoModal').classList.add('on');
+  }
+  function closeHowto(){
+    q('#howtoModal').classList.remove('on');
+    if(demoPending){ const m = demoPending; demoPending = ''; setTimeout(() => openDemo(m), 320); }
+  }
+  q('#howtoClose').addEventListener('click', closeHowto);
+  q('#howtoOk').addEventListener('click', closeHowto);
+  q('#howtoBd').addEventListener('click', closeHowto);
+  q('#matchHowto').addEventListener('click', () => openHowto('match'));
+  q('#asmHowto').addEventListener('click', () => openHowto('asm'));
+  q('#drawHowto').addEventListener('click', () => openHowto('wax'));
+
+  /* 跳过本关：标记完成并返回染坊（配对直接进结算） */
+  q('#btnSkipMatch').addEventListener('click', () => {
+    S.matchDone = true; S.mScore = Math.max(S.mScore, 60);
+    q('#mresScore').textContent = S.mScore; go('mres');
+  });
+  q('#btnSkipAsm').addEventListener('click', () => {
+    S.asmDone = true; go('ares');
+  });
+  q('#btnSkipWax').addEventListener('click', () => {
+    S.waxDone = true; renderHub(); go('hub');
+  });
+
+  /* ================= 剧情 ================= */
+  const LINES = [
+    {who:'旁白', text:'你踏上了文山苗寨的青石板路，循着一缕淡淡的靛蓝香气，来到一栋老旧的木楼前。门上挂着一块木匾，写着“蜡染坊”。', p:false},
+    {who:'旁白', text:'开门迎客的是绣娘侯燕。她在马关经营「靓麻窝手工绣坊」，做了半辈子苗绣绣片与服装辅料，满屋子的纹样都出自她这双手。', p:false},
+    {who:'侯燕', text:'哟，有客人来啦！快请进，快请进。我这小工坊啊，好久没有年轻人来串门了。', p:true, pose:'p-welcome', audio:'assets/v1_s.wav'},
+    {who:'我',   text:'您好！我是来探访苗族蜡染的。听说您在县里做苗绣，也在做蜡染，我特别想跟您学学。', p:false},
+    {who:'侯燕', text:'哈哈，什么传承人不传承人的，就是绣了半辈子、画了半辈子罢了。来，坐，给你倒杯茶。', p:true, pose:'p-talk', audio:'assets/v2_s.wav'},
+    {who:'侯燕', text:'你看这满屋子的蜡染布，每一道纹路啊，都是有说头的。不是随便画的花花草草，那是我们苗族人的无字史书。', p:true, pose:'p-teach', audio:'assets/v3_s.wav'},
+    {who:'侯燕', text:'山河、迁徙、祖先的故事，全都画在布上。可惜啊，现在的年轻人，慢慢都不知道了……', p:true, pose:'p-sigh', audio:'assets/v4_s.wav'},
+    {who:'侯燕', text:'这样吧，既然你有心来学，我就考考你。咱们先来认识这些纹样，看看你和蜡染有没有缘分。', p:true, pose:'p-invite', audio:'assets/v5_s.wav'}
+  ];
+  let li = -1, typing = false, typeTimer = null, fullText = '';
+  const PORTRAITS = {
+    'p-welcome': 'assets/houyan_s.png',
+    'p-talk': 'assets/pose_talk.png',
+    'p-teach': 'assets/pose_teach.png',
+    'p-sigh': 'assets/pose_sigh.png',
+    'p-invite': 'assets/pose_invite.png'
+  };
+
+  function startStory(){
+    li = -1;
+    nextLine();
+  }
+  function nextLine(){
+    if(typing){ finishType(); return; }
+    li++;
+    if(li >= LINES.length){ Voice.stop(); renderHub(); go('hub'); return; }
+    const line = LINES[li];
+    q('#dname').textContent = line.who;
+    const badge = q('#dBadge');
+    if(badge) badge.style.display = line.who === '侯燕' ? '' : 'none';
+    const portrait = q('#portrait');
+    portrait.classList.toggle('hide', !line.p);
+    ['p-welcome','p-talk','p-teach','p-sigh','p-invite'].forEach(c => portrait.classList.remove(c));
+    if(line.pose){
+      portrait.classList.add(line.pose);
+      portrait.src = PORTRAITS[line.pose] || 'assets/houyan_s.png';
+    }
+    Voice.play(line.audio);
+    fullText = line.text;
+    q('#dtext').textContent = '';
+    typing = true; let i = 0;
+    clearInterval(typeTimer);
+    typeTimer = setInterval(() => {
+      i++;
+      q('#dtext').textContent = fullText.slice(0, i);
+      if(i >= fullText.length){ clearInterval(typeTimer); typing = false; }
+    }, 26);
+  }
+  function finishType(){
+    clearInterval(typeTimer);
+    q('#dtext').textContent = fullText;
+    typing = false;
+  }
+  q('#s-story').addEventListener('click', e => {
+    if(e.target.closest('.chip')) return;
+    nextLine();
+  });
+
+  /* ================= 纹样配对（8 组 · 两轮） ================= */
+  let mSel = null, mRound = 0, mBusy = false;
+  const matched = new Set();
+  let mWrong = 0;
+
+  function shuffle(arr){
+    const a = arr.slice();
+    for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  let rightOrder = shuffle(ROUNDS[0]);
+
+  /* ---------- 认纹图册：先认识，再配对 ---------- */
+  let lrIdx = 0;
+  function startLearn(){
+    if(S.learned){ enterMatch(); return; }
+    lrIdx = 0; renderLearn(); go('learn');
+  }
+  function renderLearn(){
+    const p = PATTERNS[lrIdx];
+    q('#learnImg').src = p.img;
+    q('#learnName').textContent = p.name;
+    q('#learnTag').textContent = p.round === 0 ? '几何纹' : '动物 · 植物纹';
+    q('#learnDesc').textContent = p.full || p.desc;
+    q('#learnBadge').textContent = (lrIdx + 1) + ' / ' + PATTERNS.length;
+    q('#learnDots').innerHTML = PATTERNS.map((_, i) => '<i class="' + (i === lrIdx ? 'on' : '') + '"></i>').join('');
+    q('#btnLearnPrev').style.visibility = lrIdx === 0 ? 'hidden' : 'visible';
+    q('#btnLearnNext').textContent = lrIdx === PATTERNS.length - 1 ? '开始配对' : '下一幅';
+  }
+  q('#btnLearnPrev').addEventListener('click', () => { if(lrIdx > 0){ lrIdx--; renderLearn(); } });
+  q('#btnLearnNext').addEventListener('click', () => {
+    if(lrIdx < PATTERNS.length - 1){ lrIdx++; renderLearn(); }
+    else { S.learned = true; enterMatch(); }
+  });
+  q('#btnSkipLearn').addEventListener('click', () => { S.learned = true; enterMatch(); });
+
+  function enterMatch(){
+    Voice.stop();
+    mSel = null; matched.clear(); mWrong = 0; mRound = 0; mBusy = false; S.mScore = 0;
+    startRound();
+    q('#mScore').textContent = '0';
+    go('match');
+    if(!howtoShown.match){ howtoShown.match = true; openHowto('match'); }
+    queueDemo('match');
+  }
+
+  function startRound(){
+    mSel = null; mBusy = false;
+    rightOrder = shuffle(ROUNDS[mRound]);
+    renderMatch();
+    q('#roundTag').innerHTML = '<i></i><span>第' + (mRound === 0 ? '一' : '二') + '组 · 4 纹样 · 共 8 组</span>';
+    q('#mHint').textContent = mRound === 0 ? '先点左边的一个纹样' : '后半程：先点左边的纹样';
+  }
+
+  function renderMatch(){
+    const list = ROUNDS[mRound];
+    q('#mLeft').innerHTML = list.map(p => {
+      const cls = [];
+      if(mSel === p.id) cls.push('sel');
+      if(matched.has(p.id)) cls.push('matched');
+      return '<button class="ptile ' + cls.join(' ') + '" data-id="' + p.id + '">' +
+        '<img src="' + p.img + '" alt="' + p.name + '">' +
+        '<span class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">' +
+          '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8.5v5M8.5 11h5"/></svg></span>' +
+        (matched.has(p.id) ? '<i class="tick">✓</i>' : '') +
+      '</button>';
+    }).join('');
+
+    q('#mRight').innerHTML = rightOrder.map(p => {
+      const cls = matched.has(p.id) ? 'mcard matched' : 'mcard';
+      return '<button class="' + cls + '" data-id="' + p.id + '">' +
+        '<h4>' + p.name + '</h4><p>' + p.desc + '</p></button>';
+    }).join('');
+  }
+
+  q('#mLeft').addEventListener('click', e => {
+    if(mBusy) return;
+    const tile = e.target.closest('.ptile');
+    if(!tile) return;
+    /* 点左下角放大镜 → 看大图与详细介绍，不改选中状态 */
+    if(e.target.closest('.zoom')){
+      openPbox(tile.dataset.id, 'match');
+      return;
+    }
+    if(matched.has(tile.dataset.id)) return;
+    mSel = tile.dataset.id;
+    renderMatch();
+    SFX.select();
+    q('#mHint').textContent = '已选中，点击右边对应的含义';
+  });
+
+  q('#mRight').addEventListener('click', e => {
+    if(mBusy) return;
+    const card = e.target.closest('.mcard');
+    if(!card || matched.has(card.dataset.id)) return;
+    if(!mSel){ q('#mHint').textContent = '先从左边选一个纹样'; return; }
+    if(card.dataset.id === mSel){
+      const p = PATTERNS.find(x => x.id === mSel);
+      matched.add(mSel);
+      mSel = null;
+      S.mScore = Math.max(0, S.mScore + 10);
+      q('#mScore').textContent = S.mScore;
+      toast(q('#matchToast'), '对上了 · ' + p.name + '  +10');
+      q('#mHint').textContent = '已配对 ' + matched.size + ' / 8';
+      renderMatch();
+      SFX.ok();
+      if(ROUNDS[mRound].every(x => matched.has(x.id))){
+        mBusy = true;
+        if(mRound === 0){
+          SFX.unlock();
+          toast(q('#matchToast'), '第一组全部对上 · 进入后半程', 2400);
+          setTimeout(() => { mRound = 1; startRound(); }, 1000);
+        } else {
+          S.matchDone = true;
+          setTimeout(() => {
+            q('#mresScore').textContent = S.mScore;
+            go('mres');
+            SFX.win();
+          }, 1200);
+        }
+      }
+    } else {
+      card.classList.add('shake');
+      setTimeout(() => card.classList.remove('shake'), 450);
+      mWrong++;
+      S.mScore = Math.max(0, S.mScore - 5);
+      q('#mScore').textContent = S.mScore;
+      toast(q('#matchToast'), '纹样对不上，再仔细看看', 1600);
+      q('#mHint').textContent = '再想想，它更像哪一种纹样？';
+      SFX.no();
+    }
+  });
+
+  /* ---------- 识别成功后 · 剧情插画三页 ---------- */
+  const BRIDGE = [
+    {pose:'p-talk',   text:'不错不错，八种纹样你都认下来了。难得的是，你不光记住了样子，还记住了它们各自的名字。', audio:'assets/v6_s.wav'},
+    {pose:'p-teach',  text:'蜡染的纹样从不孤零零地长。同一种纹，会在布上大大小小、疏疏密密地反复出现，认准了它的骨，换个体量、换个疏密，也认得出。', audio:'assets/v7_s.wav'},
+    {pose:'p-invite', text:'来，我把布片摊开，你把成双的挑出来。这一关考眼力，也考记性。', audio:'assets/v8_s.wav'}
+  ];
+  let bi = -1;
+  const POSE_CLS = ['p-welcome','p-talk','p-teach','p-sigh','p-invite'];
+  function startBridge(){ bi = -1; nextBridge(); }
+  function nextBridge(){
+    bi++;
+    if(bi >= BRIDGE.length){ Voice.stop(); renderHub(); go('hub'); return; }
+    const b = BRIDGE[bi];
+    const portrait = q('#bridgePortrait');
+    POSE_CLS.forEach(c => portrait.classList.remove(c));
+    portrait.classList.add(b.pose);
+    portrait.src = PORTRAITS[b.pose];
+    Voice.play(b.audio);
+    q('#bridgeText').textContent = b.text;
+    go('bridge');
+  }
+  q('#s-bridge').addEventListener('click', nextBridge);
+  q('#btnMresBack').addEventListener('click', startBridge);
+
+  /* ============ 对纹成双完成后 · 第二段剧情三页 ============ */
+  const BRIDGE2 = [
+    {pose:'p-talk',   text:'成双成对，一张都没错。这份眼力和记性，是拿蜡刀之前最要紧的底子。', audio:'assets/v9_s.wav'},
+    {pose:'p-invite',  text:'可光看还不够。蜡染最要紧的一步，是亲手画。走，咱们到点蜡桌那边去。', audio:'assets/v10_s.wav'},
+    {pose:'p-teach',  text:'拿好蜡刀，沾点蜂蜡，照样稿在布上描。蜡画得好，染出来的花纹才漂亮。', audio:'assets/v11_s.wav'}
+  ];
+  let b2i = -1;
+  function startBridge2(){ b2i = -1; nextBridge2(); }
+  function nextBridge2(){
+    b2i++;
+    if(b2i >= BRIDGE2.length){ Voice.stop(); renderHub(); go('hub'); return; }
+    const b = BRIDGE2[b2i];
+    const portrait = q('#bridge2Portrait');
+    POSE_CLS.forEach(c => portrait.classList.remove(c));
+    portrait.classList.add(b.pose);
+    portrait.src = PORTRAITS[b.pose];
+    Voice.play(b.audio);
+    q('#bridge2Text').textContent = b.text;
+    go('bridge2');
+  }
+  q('#s-bridge2').addEventListener('click', nextBridge2);
+  q('#mresAtlas').addEventListener('click', () => openCodex('pat'));
+
+  /* ================= 染坊 hub ================= */
+  const HUB_META = {
+    match:'图册 8 幅 · 配对 8 组',
+    asm:'十六张牌 · 翻到成对',
+    wax:'选一种纹样 · 描线入缸'
+  };
+  const TASKS = [
+    {key:'match', no:'第一关', ch:'壹', title:'纹样配对', sub:'认纹 · 再配对', icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>'},
+    {key:'asm',  no:'第二关', ch:'贰', title:'对纹成双', sub:'翻牌记忆 · 八对纹样', icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="4.5" width="8" height="11" rx="1.6"/><path d="M6.2 7.8h1.6M6.2 10.6h1.6"/><rect x="13" y="4.5" width="8" height="11" rx="1.6"/><path d="M13 15.5c1.6-2.4 3.2-2.4 4 0"/></svg>'},
+    {key:'wax',  no:'第三关', ch:'叁', title:'蜡刀点蜡', sub:'描线 · 染色 · 脱蜡', icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M5 19l3-1 9-9-2-2-9 9z"/><path d="M15 5l4 4"/><path d="M4 21h16"/></svg>'}
+  ];
+
+  function taskState(){
+    return {
+      match: S.matchDone ? 'done' : 'open',
+      asm: S.asmDone ? 'done' : 'open',
+      wax: S.waxDone ? 'done' : 'open'
+    };
+  }
+
+  function renderHub(){
+    const st = taskState();
+    const doneCount = (S.matchDone?1:0) + (S.asmDone?1:0) + (S.waxDone?1:0);
+    const total = S.mScore + (S.asmDone?10:0) + (S.waxDone?10:0);
+
+    q('#taskList').innerHTML = TASKS.map(t => {
+      const s = st[t.key];
+      const done = s === 'done';
+      const label = done ? '已完成' : '开始';
+      return '<button class="task' + (done ? ' done-card' : '') + '" data-task="' + t.key + '">' +
+        '<span class="spine">' + t.ch + '</span>' +
+        '<span class="ico">' + t.icon + '</span>' +
+        '<span class="tx"><b>' + t.title + '</b>' +
+          '<span class="sub">' + t.no + ' · ' + t.sub + '</span>' +
+          '<span class="meta">' + HUB_META[t.key] + '</span></span>' +
+        '<span class="rt"><em>' + label + '</em>' +
+          '<span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 5l7 7-7 7"/></svg></span></span>' +
+      '</button>';
+    }).join('');
+
+    const stepDefs = [['match','纹样'],['asm','成双'],['wax','点蜡']];
+    q('#dots').innerHTML = stepDefs.map(([k, label], i) => {
+      const ok = S[k + 'Done'];
+      return '<div class="step' + (ok ? ' done' : '') + '">' +
+        '<span class="sdot">' + (ok ? '✓' : '0' + (i + 1)) + '</span>' +
+        '<em>' + label + '</em></div>' +
+        (i < 2 ? '<div class="sline"></div>' : '');
+    }).join('');
+    const hc = q('#hubCount');
+    if(hc) hc.textContent = doneCount + ' / 3';
+
+    /* 纹样图谱：八组纹样直接陈在目录页上，点开看大图与详解 */
+    const al = q('#hubAtlas');
+    if(al){
+      al.innerHTML = PATTERNS.map(p =>
+        '<button class="ac" data-pat="' + p.id + '">' +
+          '<span class="ph"><img src="' + p.img + '" alt="' + p.name + '">' +
+            (matched.has(p.id) ? '<i class="ck">✓</i>' : '') +
+          '</span>' +
+          '<em>' + (p.short || p.name) + '</em>' +
+        '</button>'
+      ).join('');
+    }
+    const hsl = document.querySelector('.hub-scroll');
+    if(hsl && !hsl._bound){
+      hsl._bound = true;
+      hsl.addEventListener('scroll', () => hubChrome(hsl.scrollTop < 26));
+    }
+    const fill = q('#hubBarFill');
+    if(fill) fill.style.width = Math.round(doneCount / 3 * 100) + '%';
+
+    q('#hubStat').textContent = doneCount === 3
+      ? '三项体验全部完成 · 总分 ' + total
+      : '已完成 ' + doneCount + ' / 3 · 当前得分 ' + total;
+
+    const note = document.querySelector('.hub-note');
+    const quote = document.querySelector('.hub-quote');
+    const hideExtra = doneCount === 3 ? 'none' : '';
+    if(note) note.style.display = hideExtra;
+    if(quote) quote.style.display = hideExtra;
+    q('#hubCta').innerHTML = doneCount === 3
+      ? '<button class="btn gold" id="btnFinal">查看通关</button>'
+      : '';
+    const bf = q('#btnFinal');
+    if(bf) bf.addEventListener('click', () => { renderFinal(); go('final'); });
+  }
+
+  q('#taskList').addEventListener('click', e => {
+    const task = e.target.closest('.task');
+    if(!task) return;
+    const key = task.dataset.task;
+    if(key === 'match') startLearn();
+    if(key === 'asm') initMemo();
+    if(key === 'wax') renderPick();
+  });
+
+  /* 目录页图谱：点任一纹样 → 大图 + 详解；「翻看图鉴全书」→ 完整图鉴 */
+  q('#hubAtlas').addEventListener('click', e => {
+    const el = e.target.closest('.ac');
+    if(!el) return;
+    openPbox(el.dataset.pat, 'hub');
+  });
+  q('#btnAtlasMore').addEventListener('click', () => openCodex('pat', 'hub'));
+
+/* ================= 第二关：对纹成双（翻牌记忆配对） ================= */
+  let memoDeck = [], memoOpen = [], memoPairs = 0, memoMoves = 0, memoLock = false, memoDone = false;
+  const MEMO_BACKS = ['蜡','蜡','蜡','蜡','蜡','蜡','蜡','蜡'];
+
+  function initMemo(){
+    memoPairs = 0; memoMoves = 0; memoOpen = []; memoLock = false; memoDone = false;
+    const ids = PATTERNS.map(p => p.id);
+    memoDeck = shuffle(ids.concat(ids));
+    q('#memoGrid').innerHTML = memoDeck.map((id, i) => {
+      const p = PATTERNS.find(x => x.id === id);
+      return '<button class="mc" data-i="' + i + '" aria-label="纹样牌">' +
+        '<span class="mc-in">' +
+          '<span class="mc-f mc-back"><em>' + MEMO_BACKS[i % 8] + '</em></span>' +
+          '<span class="mc-f mc-front"><img src="' + p.img + '" alt="' + p.name + '"></span>' +
+        '</span>' +
+      '</button>';
+    }).join('');
+    q('#memoStat').innerHTML = '已配对 <b>0</b> / 8';
+    q('#memoMoves').textContent = '翻牌 0 次';
+    q('#memoHint').textContent = '苗绣不画稿，纹样全记在心里——翻开两张，找出同一对。';
+    go('asm');
+    if(!howtoShown.asm){ howtoShown.asm = true; openHowto('asm'); }
+    queueDemo('memo');
+  }
+
+  function memoFlip(card){
+    if(memoLock || memoDone) return;
+    if(card.classList.contains('on') || card.classList.contains('hit')) return;
+    card.classList.add('on');
+    SFX.tick();
+    memoOpen.push(card);
+    if(memoOpen.length < 2) return;
+    memoMoves++;
+    q('#memoMoves').textContent = '翻牌 ' + memoMoves + ' 次';
+    const a = memoOpen[0], b = memoOpen[1];
+    const pa = PATTERNS.find(p => p.id === memoDeck[+a.dataset.i]);
+    const pb = PATTERNS.find(p => p.id === memoDeck[+b.dataset.i]);
+    if(pa.id === pb.id){
+      memoOpen = [];
+      a.classList.add('hit'); b.classList.add('hit');
+      memoPairs++;
+      q('#memoStat').innerHTML = '已配对 <b>' + memoPairs + '</b> / 8';
+      q('#memoHint').textContent = '「' + pa.name + '」成对了 · ' + pa.desc.split('，')[0];
+      SFX.ok();
+      if(memoPairs >= 8){
+        memoDone = true;
+        q('#memoHint').textContent = '八对纹样，全对上了';
+        setTimeout(() => { S.asmDone = true; go('ares'); }, 760);
+      }
+    } else {
+      memoLock = true;
+      q('#memoHint').textContent = '不是同一纹样，再看一眼';
+      SFX.no();
+      setTimeout(() => {
+        a.classList.remove('on'); b.classList.remove('on');
+        memoOpen = []; memoLock = false;
+        q('#memoHint').textContent = '苗绣不画稿，纹样全记在心里——翻开两张，找出同一对。';
+      }, 760);
+    }
+  }
+
+  q('#memoGrid').addEventListener('click', e => {
+    const c = e.target.closest('.mc');
+    if(c) memoFlip(c);
+  });
+
+  /* QA：直接配完全部 */
+  function memoAutoAll(){
+    const cards = [].slice.call(document.querySelectorAll('#memoGrid .mc'));
+    cards.forEach(c => c.classList.add('hit'));
+    memoPairs = 8; memoDone = true;
+    q('#memoStat').innerHTML = '已配对 <b>8</b> / 8';
+    S.asmDone = true;
+    go('ares');
+  }
+
+  /* ================= 分环节演示动画（认纹 / 配对 / 点蜡） ================= */
+  const DEMO_META = {
+    match: { title: '纹样配对', btn: '开始配对',   say: '先点布片，再点它的意思' },
+    memo:  { title: '对纹成双', btn: '开始配牌',   say: '两张一样的纹样，才算一对' },
+    wax:   { title: '点蜡作画', btn: '开始点蜡',   say: '顺着虚线描蜡，蜡护住的地方染后留白' }
+  };
+  let demoMode = 'memo', demoTok = 0, demoPending = '';
+
+  /* 把手指光标挪到某个元素上（元素须与光标同处一个定位容器） */
+  function fingerTo(f, el){
+    if(!f) return;
+    if(!el){ f.style.opacity = '0'; return; }
+    f.style.opacity = '1';
+    f.style.transform = 'translate(' + (el.offsetLeft + el.offsetWidth / 2 - 14) + 'px,' +
+      (el.offsetTop + el.offsetHeight * 0.55 - 14) + 'px)';
+  }
+
+  /* 串行播放步骤；走到末尾停顿后从头循环，直到 token 失效 */
+  function playSeq(seq){
+    const tok = ++demoTok;
+    let i = 0;
+    (function step(){
+      if(tok !== demoTok) return;
+      if(i >= seq.length){ i = 0; setTimeout(step, 340); return; }
+      const s = seq[i++];
+      setTimeout(() => { if(tok !== demoTok) return; s[1](); step(); }, s[0]);
+    })();
+  }
+
+  /* ② 纹样配对：先点布片，再点含义 */
+  function demoMatch(){
+    const cl = () => [].slice.call(document.querySelectorAll('#dmatch .dm-cloth'));
+    const mn = () => [].slice.call(document.querySelectorAll('#dmatch .dm-mean'));
+    const f = q('#dmFinger');
+    const say = t => { q('#mdemoSay').textContent = t; };
+    const clear = () => {
+      cl().concat(mn()).forEach(e => e.classList.remove('sel', 'ok', 'bad'));
+      fingerTo(f, null);
+    };
+    clear();
+    playSeq([
+      [300, () => say('先认布片，再认出它的意思')],
+      [700, () => fingerTo(f, cl()[0])],
+      [420, () => { cl()[0].classList.add('sel'); say('点一张布片——锯齿纹'); }],
+      [950, () => fingerTo(f, mn()[1])],
+      [420, () => { mn()[1].classList.add('bad'); say('十字骨架不是它，换一条'); }],
+      [900, () => { mn()[1].classList.remove('bad'); }],
+      [420, () => fingerTo(f, mn()[0])],
+      [420, () => {
+        cl()[0].classList.remove('sel'); cl()[0].classList.add('ok');
+        mn()[0].classList.add('ok');
+        say('对上了：连续三角折线，多用来收边');
+      }],
+      [1700, () => say('八组都配完，图鉴就收齐了')],
+      [900, () => clear()]
+    ]);
+  }
+
+  /* ③ 对纹成双：翻牌、翻错、翻对 */
+  function demoMemo(){
+    const cs = () => [].slice.call(document.querySelectorAll('#dboard .dc'));
+    const finger = q('#dfinger');
+    const say = t => { q('#mdemoSay').textContent = t; };
+    const clear = () => { cs().forEach(c => c.classList.remove('on', 'hit', 'miss')); fingerTo(finger, null); };
+    clear();
+    playSeq([
+      [300, () => say('两张一样的纹样，才算一对')],
+      [700, () => fingerTo(finger, cs()[0])],
+      [420, () => { cs()[0].classList.add('on'); say('翻开第一张——锯齿纹'); }],
+      [1000, () => fingerTo(finger, cs()[1])],
+      [420, () => { cs()[1].classList.add('on'); say('第二张是十字纹，不是一对'); }],
+      [820, () => { cs()[0].classList.add('miss'); cs()[1].classList.add('miss'); say('记下位置，两张都翻回去'); }],
+      [780, () => { cs()[0].classList.remove('on', 'miss'); cs()[1].classList.remove('on', 'miss'); }],
+      [560, () => fingerTo(finger, cs()[0])],
+      [400, () => { cs()[0].classList.add('on'); say('锯齿纹在这儿，别记错'); }],
+      [780, () => fingerTo(finger, cs()[2])],
+      [400, () => { cs()[2].classList.add('on'); }],
+      [500, () => { cs()[0].classList.add('hit'); cs()[2].classList.add('hit');
+        say('同一个纹样——成对，镶上金边'); }],
+      [1700, () => say('八对都配齐，布就能下染缸了')],
+      [1000, () => clear()]
+    ]);
+  }
+
+  /* ③ 点蜡：手指沿虚线走一遍，蜡线长满，再入缸染成蓝底白花 */
+  function waxDemoReset(){
+    const board = q('#dwax'), path = q('#dwWax');
+    board.classList.remove('dyed');
+    q('#dwBlue').style.opacity = '0';
+    q('#dwCov').textContent = '0%';
+    q('#dwDye').classList.remove('press');
+    const len = path.getTotalLength();
+    path.style.strokeDasharray = len;
+    path.style.strokeDashoffset = len;
+    const f = q('#dwFinger');
+    f.style.transition = 'none';
+    fingerTo(f, null);
+  }
+
+  function demoWax(){
+    const tok = ++demoTok;
+    waxDemoReset();
+    const board = q('#dwax'), path = q('#dwWax'), f = q('#dwFinger');
+    const say = t => { q('#mdemoSay').textContent = t; };
+    const len = path.getTotalLength();
+    const dur = 2500;
+    let t0 = 0;
+    say('顺着虚线，一点一点描上去');
+    function step(now){
+      if(tok !== demoTok) return;
+      if(!t0) t0 = now;
+      const t = Math.min(1, (now - t0) / dur);
+      path.style.strokeDashoffset = len * (1 - t);
+      q('#dwCov').textContent = Math.round(t * 100) + '%';
+      const pt = path.getPointAtLength(len * t);
+      const kx = board.clientWidth / 220, ky = board.clientHeight / 132;
+      f.style.opacity = '1';
+      f.style.transform = 'translate(' + (pt.x * kx - 14) + 'px,' + (pt.y * ky - 14) + 'px)';
+      if(t < 1){ requestAnimationFrame(step); return; }
+      f.style.transition = 'transform .42s cubic-bezier(.3,.9,.3,1),opacity .26s';
+      say('蜡线画满，布面就护住了');
+      setTimeout(() => {
+        if(tok !== demoTok) return;
+        fingerTo(f, q('#dwDye'));
+        setTimeout(() => {
+          if(tok !== demoTok) return;
+          q('#dwDye').classList.add('press');
+          setTimeout(() => {
+            if(tok !== demoTok) return;
+            board.classList.add('dyed');
+            q('#dwBlue').style.opacity = '1';
+            say('入靛缸——蜡挡住的地方，染不上色');
+            setTimeout(() => {
+              if(tok !== demoTok) return;
+              q('#dwDye').classList.remove('press');
+              say('脱蜡之后，蓝底白花就显出来了');
+              setTimeout(() => {
+                if(tok !== demoTok) return;
+                fingerTo(f, null);
+                waxDemoReset();
+                demoWax();
+              }, 1900);
+            }, 1500);
+          }, 340);
+        }, 620);
+      }, 640);
+    }
+    requestAnimationFrame(step);
+  }
+
+  function runDemo(){
+    if(demoMode === 'match') demoMatch();
+    else if(demoMode === 'wax') demoWax();
+    else demoMemo();
+  }
+
+  function openDemo(mode){
+    demoMode = mode;
+    const meta = DEMO_META[mode];
+    q('#mdemoCard').setAttribute('data-mode', mode);
+    q('#mdemoTitle').textContent = meta.title;
+    q('#mdemoOk').textContent = meta.btn;
+    q('#mdemoSay').textContent = meta.say;
+    q('#mdemo').classList.add('on');
+    runDemo();
+  }
+
+  function closeDemo(){
+    demoTok++;
+    q('#mdemo').classList.remove('on');
+    waxDemoReset();
+    [].slice.call(document.querySelectorAll('#dboard .dc')).forEach(c =>
+      c.classList.remove('on', 'hit', 'miss'));
+    [].slice.call(document.querySelectorAll('#dmatch .dm-cloth, #dmatch .dm-mean')).forEach(e =>
+      e.classList.remove('sel', 'ok', 'bad'));
+    [q('#dfinger'), q('#dlFinger'), q('#dwFinger'), q('#dmFinger')].forEach(f => f && (f.style.opacity = '0'));
+  }
+
+  /* 首次进入某环节时自动演一遍（已有玩法说明的，等弹层关掉再演） */
+  function queueDemo(mode){
+    if(qa || demoShown[mode]) return;
+    demoShown[mode] = true;
+    if(q('#howtoModal') && q('#howtoModal').classList.contains('on')) demoPending = mode;
+    else setTimeout(() => openDemo(mode), 260);
+  }
+
+  q('#mdemoOk').addEventListener('click', closeDemo);
+  q('#mdemoBd').addEventListener('click', closeDemo);
+  q('#mdemoAgain').addEventListener('click', runDemo);
+  q('#asmDemo').addEventListener('click', () => openDemo('memo'));
+  q('#matchDemo').addEventListener('click', () => openDemo('match'));
+  q('#waxDemo').addEventListener('click', () => openDemo('wax'));
+
+  q('#btnAresBack').addEventListener('click', startBridge2);
+
+  /* ================= 选纹样 ================= */
+  const SND_SVG = '<span class="snd-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9.5h3l4-3.5v12l-4-3.5H4z"/><path d="M15.5 8.6a4.6 4.6 0 0 1 0 6.8"/></svg></span>';
+
+  /* 播一段纹样语音讲解（跟随全局静音与语速） */
+  function playPatVoice(p){
+    if(!p || !p.audio) return;
+    Voice.play(p.audio);
+  }
+
+  function renderPick(){
+    q('#pickList').innerHTML = '<p class="pick-tip">点图片看大图、听讲解；点名字直接开画</p>' + PATTERNS.map(p =>
+      '<button class="pick" data-id="' + p.id + '">' +
+        '<img src="' + p.img + '" alt="">' +
+        '<span class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">' +
+          '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8.5v5M8.5 11h5"/></svg></span>' +
+        '<span class="pk"><h4>' + p.name + SND_SVG + '</h4><p>' + p.desc + '</p></span>' +
+        '<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></svg>' +
+      '</button>'
+    ).join('');
+    go('pick');
+  }
+
+  /* 纹样大图 + 详情 */
+  let pboxId = null, pboxFrom = 'pick';
+  function openPbox(id, from){
+    const p = PATTERNS.find(x => x.id === id);
+    if(!p) return;
+    pboxId = id;
+    pboxFrom = from || 'pick';
+    q('#pboxImg').src = p.img;
+    q('#pboxName').textContent = p.name;
+    q('#pboxTag').textContent = p.round === 0 ? '几何纹' : '动物 · 植物纹';
+    q('#pboxDesc').textContent = p.full;
+    q('#pboxGo').textContent = pboxFrom === 'pick' ? '用这个纹样点蜡' : '知道了';
+    q('#pbox').classList.add('on');
+    q('#pbox').scrollTop = 0;
+    SFX.tick();
+    playPatVoice(p);
+  }
+  function closePbox(){ q('#pbox').classList.remove('on'); Voice.stop(); }
+  q('#pboxClose').addEventListener('click', closePbox);
+  q('#pbox').addEventListener('click', e => { if(e.target.id === 'pbox') closePbox(); });
+  q('#pboxSnd').addEventListener('click', () => {
+    playPatVoice(PATTERNS.find(x => x.id === pboxId));
+  });
+  q('#pboxGo').addEventListener('click', () => {
+    const id = pboxId, from = pboxFrom; closePbox();
+    if(from !== 'pick') return;
+    if(id) startWax(id);
+  });
+
+  q('#pickList').addEventListener('click', e => {
+    const el = e.target.closest('.pick');
+    if(!el) return;
+    /* 点图片或放大镜 → 看大图与详细介绍；点文字 → 直接用这个纹样点蜡 */
+    if(e.target.closest('.zoom') || e.target.tagName === 'IMG'){ openPbox(el.dataset.id); return; }
+    startWax(el.dataset.id);
+  });
+
+  /* ================= 点蜡作画 ================= */
+  const W = 340, H = 384;
+  const waxCv = q('#waxCanvas');
+  let wctx = prep(waxCv, W, H);
+
+  function prep(cv, w, h){
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    cv.style.width = w + 'px'; cv.style.height = h + 'px';
+    const ctx = cv.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return ctx;
+  }
+
+  function densify(pts, step){
+    if(pts.length < 2) return pts.slice();
+    const out = [];
+    for(let i = 0; i < pts.length - 1; i++){
+      const a = pts[i], b = pts[i + 1];
+      const d = Math.hypot(b.x - a.x, b.y - a.y);
+      const n = Math.max(1, Math.round(d / step));
+      for(let k = 0; k < n; k++) out.push({x:a.x + (b.x - a.x) * k / n, y:a.y + (b.y - a.y) * k / n});
+    }
+    out.push(pts[pts.length - 1]);
+    return out;
+  }
+  function circlePts(cx, cy, r, segs){
+    const a = [];
+    segs = segs || 56;
+    for(let i = 0; i <= segs; i++){ const t = i / segs * Math.PI * 2; a.push({x:cx + Math.cos(t) * r, y:cy + Math.sin(t) * r}); }
+    return a;
+  }
+  function diamondPts(cx, cy, r){
+    return [{x:cx, y:cy - r},{x:cx + r, y:cy},{x:cx, y:cy + r},{x:cx - r, y:cy},{x:cx, y:cy - r}];
+  }
+  function ellipsePts(cx, cy, rx, ry, rot, segs){
+    const a = []; rot = rot || 0; segs = segs || 48;
+    for(let i = 0; i <= segs; i++){
+      const t = i / segs * Math.PI * 2;
+      const px = Math.cos(t) * rx, py = Math.sin(t) * ry;
+      a.push({ x: cx + px * Math.cos(rot) - py * Math.sin(rot), y: cy + px * Math.sin(rot) + py * Math.cos(rot) });
+    }
+    return a;
+  }
+
+  function buildGuides(id){
+    const g = [];
+    const cx = 170, cy = 192;
+    if(id === 'zig'){
+      [102, 192, 282].forEach((base, bi) => {
+        const pts = [];
+        for(let x = 26; x <= 314; x += 34){
+          const idx = Math.round((x - 26) / 34);
+          pts.push({x:x, y:(idx % 2 ? base + 15 : base - 15)});
+        }
+        g.push(densify(pts, 5));
+      });
+    } else if(id === 'cross'){
+      [138, 110, 82].forEach(r => g.push(densify(diamondPts(cx, cy, r), 6)));
+      g.push([{x:cx - 58, y:cy},{x:cx + 58, y:cy}]);
+      g.push([{x:cx, y:cy - 58},{x:cx, y:cy + 58}]);
+      for(let i = 0; i < 8; i++){
+        const a = i / 8 * Math.PI * 2;
+        g.push(circlePts(cx + Math.cos(a) * 44, cy + Math.sin(a) * 44, 13, 26));
+      }
+    } else if(id === 'band'){
+      [96, 124, 258, 286].forEach(y => g.push(densify([{x:28, y:y},{x:312, y:y}], 6)));
+      for(let x = 44; x <= 296; x += 26){
+        g.push([{x:x, y:258},{x:x, y:286}]);
+      }
+    } else if(id === 'circle'){
+      g.push(circlePts(106, 130, 47), circlePts(106, 130, 23), circlePts(236, 268, 47), circlePts(236, 268, 23));
+      [[62,232],[96,262],[150,232],[176,300],[300,150],[296,232],[62,64],[236,64],[236,150],[300,332],[120,332]].forEach(pt => {
+        g.push(circlePts(pt[0], pt[1], 4.5, 14));
+      });
+    } else if(id === 'bfly'){
+      g.push(densify([{x:170, y:112},{x:170, y:272}], 6));
+      g.push(ellipsePts(122, 162, 52, 34, -0.42));
+      g.push(ellipsePts(218, 162, 52, 34, 0.42));
+      g.push(ellipsePts(132, 230, 40, 30, -0.26));
+      g.push(ellipsePts(208, 230, 40, 30, 0.26));
+      g.push([{x:170, y:114},{x:150, y:94},{x:142, y:80}]);
+      g.push([{x:170, y:114},{x:190, y:94},{x:198, y:80}]);
+      [[122,162],[218,162],[132,230],[208,230]].forEach(pt => g.push(circlePts(pt[0], pt[1], 7, 16)));
+    } else if(id === 'fish'){
+      const up = [], dn = [];
+      for(let i = 0; i <= 24; i++){
+        const t = i / 24;
+        const x = 78 + (258 - 78) * t;
+        const yy = 46 * Math.sin(t * Math.PI) * (1 - 0.14 * t);
+        up.push({x:x, y:cy - yy}); dn.push({x:x, y:cy + yy});
+      }
+      g.push(densify(up, 6), densify(dn, 6));
+      g.push([{x:78, y:192},{x:40, y:162}]);
+      g.push([{x:78, y:192},{x:40, y:222}]);
+      g.push([{x:78, y:192},{x:46, y:192}]);
+      g.push(circlePts(222, 176, 6, 16));
+      g.push(densify([{x:110, y:192},{x:238, y:192}], 6));
+    } else if(id === 'bird'){
+      g.push(ellipsePts(166, 198, 54, 31, 0));
+      g.push(circlePts(232, 162, 17, 30));
+      g.push([{x:248, y:162},{x:266, y:158}]);
+      g.push(ellipsePts(166, 198, 30, 42, 0.45));
+      g.push([{x:120, y:198},{x:56, y:216},{x:34, y:206}]);
+      g.push([{x:120, y:198},{x:54, y:196},{x:38, y:184}]);
+      g.push([{x:120, y:198},{x:58, y:180},{x:44, y:166}]);
+      g.push(circlePts(238, 156, 3.4, 12));
+      g.push([{x:150, y:170},{x:180, y:214}]);
+      g.push([{x:186, y:170},{x:156, y:214}]);
+    } else if(id === 'fern'){
+      g.push(densify([{x:170, y:300},{x:170, y:150}], 6));
+      for(let i = 0; i < 6; i++){
+        const y = 276 - i * 22;
+        const span = 62 - i * 6;
+        g.push(densify([{x:170, y:y},{x:170 - span * .6, y:y - 12},{x:170 - span, y:y - 26}], 5));
+        g.push(densify([{x:170, y:y},{x:170 + span * .6, y:y - 12},{x:170 + span, y:y - 26}], 5));
+        g.push(circlePts(170 - span, y - 28, 4, 12));
+        g.push(circlePts(170 + span, y - 28, 4, 12));
+      }
+      const spiral = [];
+      for(let i = 0; i <= 24; i++){
+        const t = i / 24 * Math.PI * 2.4;
+        const r = 32 - i * 1.1;
+        spiral.push({x:170 + Math.cos(t) * r, y:150 + Math.sin(t) * r});
+      }
+      g.push(spiral);
+    }
+    return g;
+  }
+
+  let guideLines = [], guidePts = [], strokes = [], drawing = false, lastPt = null, curStroke = null;
+  let covValue = 0;
+
+  const WAX_COLOR = '#efd9a6';
+
+  function drawWaxBase(){
+    const ctx = wctx;
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#f8f1dd'; ctx.fillRect(0, 0, W, H);
+    // 方格纸
+    ctx.strokeStyle = 'rgba(180,160,120,.22)'; ctx.lineWidth = 1;
+    for(let x = 0; x <= W; x += 20){ ctx.beginPath(); ctx.moveTo(x + .5, 0); ctx.lineTo(x + .5, H); ctx.stroke(); }
+    for(let y = 0; y <= H; y += 20){ ctx.beginPath(); ctx.moveTo(0, y + .5); ctx.lineTo(W, y + .5); ctx.stroke(); }
+    // 虚线样稿
+    ctx.strokeStyle = 'rgba(56,86,126,.72)'; ctx.lineWidth = 1.8;
+    ctx.setLineDash([5, 6]); ctx.lineCap = 'round';
+    guideLines.forEach(line => {
+      if(line.length < 2) return;
+      ctx.beginPath();
+      ctx.moveTo(line[0].x, line[0].y);
+      for(let i = 1; i < line.length; i++) ctx.lineTo(line[i].x, line[i].y);
+      ctx.stroke();
+    });
+    ctx.setLineDash([]);
+  }
+
+  function drawStrokeLine(a, b){
+    wctx.strokeStyle = WAX_COLOR; wctx.lineWidth = 8; wctx.lineCap = 'round'; wctx.lineJoin = 'round';
+    wctx.beginPath(); wctx.moveTo(a.x, a.y); wctx.lineTo(b.x, b.y); wctx.stroke();
+  }
+
+  function repaintStrokes(){
+    strokes.forEach(st => {
+      if(st.length === 1){
+        wctx.beginPath(); wctx.arc(st[0].x, st[0].y, 4, 0, 7); wctx.fillStyle = WAX_COLOR; wctx.fill();
+      }
+      for(let i = 1; i < st.length; i++) drawStrokeLine(st[i - 1], st[i]);
+    });
+  }
+
+  function posOf(e){
+    const r = waxCv.getBoundingClientRect();
+    return { x:(e.clientX - r.left) / r.width * W, y:(e.clientY - r.top) / r.height * H };
+  }
+
+  waxCv.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    if(S.waxDone) return;
+    waxCv.setPointerCapture(e.pointerId);
+    drawing = true;
+    const p = posOf(e);
+    lastPt = p; curStroke = [p]; strokes.push(curStroke);
+    wctx.beginPath(); wctx.arc(p.x, p.y, 4, 0, 7); wctx.fillStyle = WAX_COLOR; wctx.fill();
+    SFX.brush();
+  });
+  waxCv.addEventListener('pointermove', e => {
+    if(!drawing) return;
+    const p = posOf(e);
+    if(!lastPt) lastPt = p;
+    const d = Math.hypot(p.x - lastPt.x, p.y - lastPt.y);
+    if(d < 1.2) return;
+    drawStrokeLine(lastPt, p);
+    curStroke.push(p);
+    lastPt = p;
+    covValue = calcCoverage();
+    updateCovUI(Math.round(covValue * 100));
+  });
+  function endStroke(){
+    if(!drawing) return;
+    drawing = false; lastPt = null; curStroke = null;
+    covValue = calcCoverage();
+    updateCovUI(Math.round(covValue * 100));
+  }
+  waxCv.addEventListener('pointerup', endStroke);
+  waxCv.addEventListener('pointercancel', endStroke);
+  waxCv.addEventListener('pointerleave', endStroke);
+
+  function calcCoverage(){
+    if(!guidePts.length) return 0;
+    const cell = 20;
+    const map = new Map();
+    const kf = (x, y) => (Math.floor(x / cell)) + ':' + (Math.floor(y / cell));
+    strokes.forEach(st => st.forEach(p => {
+      const k = kf(p.x, p.y);
+      let arr = map.get(k); if(!arr){ arr = []; map.set(k, arr); }
+      arr.push(p);
+    }));
+    let hit = 0;
+    for(const gp of guidePts){
+      const cx = Math.floor(gp.x / cell), cy = Math.floor(gp.y / cell);
+      let ok = false;
+      for(let i = -1; i <= 1 && !ok; i++){
+        for(let j = -1; j <= 1 && !ok; j++){
+          const arr = map.get((cx + i) + ':' + (cy + j));
+          if(arr){ for(const p of arr){ if((p.x - gp.x) ** 2 + (p.y - gp.y) ** 2 <= 121){ ok = true; break; } } }
+        }
+      }
+      if(ok) hit++;
+    }
+    return hit / guidePts.length;
+  }
+
+  function updateCovUI(pct){
+    q('#covVal').textContent = pct + '%';
+    q('#covBar').style.width = Math.min(100, pct) + '%';
+    const ok = pct >= 82;
+    q('#btnDye').disabled = !ok;
+    if(ok){ q('#btnDye').textContent = '入缸染色'; }
+  }
+
+  function startWax(id){
+    const pat = PATTERNS.find(p => p.id === id) || PATTERNS[1];
+    S.waxDone = false;
+    S.waxPattern = pat.id;
+    q('#waxPatName').className = 'pat-audio';
+    q('#waxPatName').innerHTML = (pat.short || pat.name) + SND_SVG;
+    guideLines = buildGuides(id);
+    guidePts = [];
+    guideLines.forEach(line => {
+      const d = densify(line, 9);
+      for(let i = 0; i < d.length; i += 1) guidePts.push(d[i]);
+    });
+    // 采样过密时抽稀，避免计算过重
+    if(guidePts.length > 900) guidePts = guidePts.filter((_, i) => i % 2 === 0);
+    strokes = []; drawing = false; lastPt = null; curStroke = null; covValue = 0;
+    wctx = prep(waxCv, W, H);
+    drawWaxBase();
+    updateCovUI(0);
+    q('#btnDye').disabled = true;
+    go('draw');
+    playPatVoice(pat);
+    if(!howtoShown.wax){ howtoShown.wax = true; openHowto('wax'); }
+    queueDemo('wax');
+  }
+
+  /* 点标题旁的喇叭，重听这个纹样的讲解 */
+  q('#waxPatName').addEventListener('click', () => {
+    playPatVoice(PATTERNS.find(x => x.id === S.waxPattern));
+  });
+
+  q('#btnRedraw').addEventListener('click', () => {
+    strokes = []; covValue = 0;
+    wctx = prep(waxCv, W, H);
+    drawWaxBase();
+    updateCovUI(0);
+    q('#btnDye').disabled = true;
+  });
+
+  q('#btnDye').addEventListener('click', () => {
+    if(covValue < 0.82) return;
+    S.waxDone = true;
+    S.cov = Math.round(covValue * 100);
+    buildWaxLayer();
+    go('dye');
+    runDye();
+  });
+
+  /* ---------------- 蜡层（白纹） ---------------- */
+  let layerCanvas = null;
+  function buildWaxLayer(){
+    layerCanvas = document.createElement('canvas');
+    layerCanvas.width = W; layerCanvas.height = H;
+    const lc = layerCanvas.getContext('2d');
+    lc.strokeStyle = 'rgba(255,255,255,.96)';
+    lc.lineWidth = 7.6; lc.lineCap = 'round'; lc.lineJoin = 'round';
+    strokes.forEach(st => {
+      if(st.length === 1){ lc.beginPath(); lc.arc(st[0].x, st[0].y, 4.2, 0, 7); lc.fillStyle = 'rgba(255,255,255,.96)'; lc.fill(); }
+      for(let i = 1; i < st.length; i++){
+        lc.beginPath(); lc.moveTo(st[i - 1].x, st[i - 1].y); lc.lineTo(st[i].x, st[i].y); lc.stroke();
+      }
+    });
+  }
+
+  /* ================= 染色 / 脱蜡 ================= */
+  const dyeCv = q('#dyeCanvas');
+  let dctx = prep(dyeCv, W, H);
+
+  function seeded(seed){
+    let s = seed;
+    return function(){ s = (s * 9301 + 49297) % 233280; return s / 233280; };
+  }
+  let mottle = null;
+  function buildMottle(){
+    mottle = [];
+    const rnd = seeded(97);
+    for(let i = 0; i < 46; i++){
+      mottle.push({ x:rnd() * W, y:rnd() * H, r:rnd() * 46 + 12, a:rnd() * .18 + .05 });
+    }
+  }
+  buildMottle();
+
+  function paintCloth(p, teal){
+    dctx.clearRect(0, 0, W, H);
+    // 底布
+    dctx.fillStyle = '#efe5cd'; dctx.fillRect(0, 0, W, H);
+    // 靛蓝
+    dctx.globalAlpha = Math.min(1, p * 1.05);
+    const grad = dctx.createLinearGradient(0, 0, W, H);
+    grad.addColorStop(0, '#2a4a72'); grad.addColorStop(.5, '#1f3a5e'); grad.addColorStop(1, '#162c49');
+    dctx.fillStyle = grad; dctx.fillRect(0, 0, W, H);
+    // 斑驳
+    mottle.forEach(m => {
+      dctx.globalAlpha = m.a * Math.min(1, p) * 1.1;
+      const rg = dctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, m.r);
+      rg.addColorStop(0, 'rgba(14,35,64,.62)'); rg.addColorStop(.55, 'rgba(14,35,64,.28)'); rg.addColorStop(1, 'rgba(14,35,64,0)');
+      dctx.fillStyle = rg;
+      dctx.beginPath(); dctx.arc(m.x, m.y, m.r, 0, 7); dctx.fill();
+    });
+    // 蜡纹（白）
+    const wa = Math.max(0, Math.min(1, (p - .3) / .7));
+    if(layerCanvas && wa > 0){
+      dctx.globalAlpha = wa;
+      dctx.drawImage(layerCanvas, 0, 0, W, H);
+    }
+    dctx.globalAlpha = 1;
+    // 布纹
+    dctx.strokeStyle = 'rgba(255,255,255,.05)'; dctx.lineWidth = 1;
+    for(let y = 12; y < H; y += 24){ dctx.beginPath(); dctx.moveTo(0, y); dctx.lineTo(W, y); dctx.stroke(); }
+    if(teal){
+      dctx.globalAlpha = teal; dctx.fillStyle = '#1f8f83'; dctx.fillRect(0, 0, W, H);
+      dctx.globalAlpha = 1;
+    }
+  }
+
+  function runDye(){
+    const patName = (PATTERNS.find(p => p.id === S.waxPattern) || {}).short || '纹样';
+    q('#dyeTitle').textContent = '入缸染色';
+    q('#dyePat').textContent = patName;
+    q('#dyeNote').textContent = '布入靛缸，蜂蜡护住的地方，染不上色。';
+    q('#dyeSteps').querySelectorAll('.dstep').forEach((el, i) => el.classList.toggle('on', i === 1));
+    const sound = q('#dyeToast');
+    sound.classList.add('show');
+    sound.textContent = '靛蓝浸染中 ···';
+    SFX.water();
+
+    paintCloth(0, 0);
+    const t0 = performance.now(), dur = 2000;
+    function stepA(now){
+      const p = Math.min(1, (now - t0) / dur);
+      paintCloth(p * p * (3 - 2 * p), 0);
+      if(p < 1){ requestAnimationFrame(stepA); }
+      else { stepB(); }
+    }
+    requestAnimationFrame(stepA);
+
+    function stepB(){
+      q('#dyeTitle').textContent = '沸水脱蜡';
+      q('#dyeNote').textContent = '沸水一煮，蜂蜡化开浮起，留白的纹样就露出来了。';
+      q('#dyeSteps').querySelectorAll('.dstep').forEach((el, i) => el.classList.toggle('on', i === 2));
+      sound.textContent = '沸水脱蜡中 ···';
+      SFX.boil();
+      const t1 = performance.now(), dur2 = 1500;
+      function s2(now){
+        const p = Math.min(1, (now - t1) / dur2);
+        const teal = p < .5 ? p * .55 : (1 - p) * .55;
+        paintCloth(1, teal);
+        if(p < 1){ requestAnimationFrame(s2); }
+        else {
+          sound.classList.remove('show');
+          q('#dyeSteps').querySelectorAll('.dstep').forEach((el, i) => el.classList.toggle('on', i === 3));
+          setTimeout(showFinalCloth, 340);
+        }
+      }
+      requestAnimationFrame(s2);
+    }
+
+    function showFinalCloth(){
+      const rc = q('#resCanvas');
+      const rctx = prep(rc, W, H);
+      // 复用染色画布内容
+      rctx.clearRect(0, 0, W, H);
+      rctx.drawImage(dyeCv, 0, 0, dyeCv.width, dyeCv.height, 0, 0, W, H);
+      q('#resCanvas').style.width = '306px';
+      q('#resCanvas').style.height = '346px';
+      go('res');
+      SFX.win();
+    }
+  }
+
+  q('#btnResBack').addEventListener('click', () => {
+    if(!S.waxDone) S.waxDone = true;
+    renderHub(); go('hub');
+  });
+
+  /* ================= 通关 ================= */
+  function renderFinal(){
+    const total = S.mScore + (S.asmDone ? 10 : 0) + (S.waxDone ? 10 : 0);
+    q('#finScore').textContent = total;
+    SFX.win();
+  }
+  q('#btnAgain').addEventListener('click', () => {
+    S.matchDone = S.asmDone = S.waxDone = false;
+    S.mScore = 0; S.cov = 0;
+    li = -1; matched.clear(); mSel = null;
+    renderHub();
+    go('cover');
+  });
+
+  /* ================= 图鉴 · 传承之书 ================= */
+  let codexFrom = 'hub';
+
+  function codexStory(){
+    return '' +
+    '<div class="cx-card">' +
+      '<div class="cx-person">' +
+        '<div class="cx-ava"><img src="assets/houyan_s.png" alt="侯燕"></div>' +
+        '<div><h3>侯燕</h3>' +
+        '<div class="role">马关县级非遗 · 传统技艺（刺绣）代表性传承人</div>' +
+        '<div class="meta">女 · 苗族 · 70后 · 云南文山州马关县</div></div>' +
+      '</div>' +
+      '<p class="cx-p">侯燕自幼受苗族刺绣熏陶，把刺绣从农闲爱好做成了十余年的职业。她在马关县民族服饰产业创业园经营<b>“靓麻窝手工绣坊”</b>，做苗绣绣片、服装辅料与苗族盛装——绣坊同时是作坊、展厅和直播间。</p>' +
+      '<p class="cx-p">十年前，她花了三个多月，白天务农、夜里挑灯，一针一线绣成一套纯手工苗族盛装。此后她走遍州内苗寨寻访绣娘，把“一个人的挑灯绣制”改成“一群人的按件制作”：绣坊统一图样与原料，绣娘带回家利用农闲制作，绣坊按质按工回收。</p>' +
+      '<div class="cx-quote">“不能让老一辈的手工艺失传。”</div>' +
+      '<p class="cx-p">2025 年，绣坊向 <b>500 余名绣娘</b>回收绣片逾千件；年销售额 <b>20 万元以上</b>，产品销往云贵两省，海外订单来自老挝与美国。旺季直播每天两场，一条服装辅料图案视频播放量突破 200 万。她只做纯手工：<b>“机绣的图案缺乏灵魂。”</b></p>' +
+      '<p class="cx-p">她也在图案上做自己的文章——把山里见到的蕨菜、八角抽象成纹样，融进服装辅料。这一步，让她从“加工者”变成“设计者”。</p>' +
+    '</div>' +
+    '<div class="cx-card">' +
+      '<div class="cx-person" style="gap:10px"><div style="flex:1"><h3 style="font-size:15px">蜡染这一条线索</h3>' +
+      '<div class="role" style="font-size:11px">记录 · 待核</div></div></div>' +
+      '<p class="cx-p">2022 年 12 月，马关县文化和旅游局按农民版画、刺绣、花边、蜡染四类征集作品，参加第一届“民族杯”中国民族工艺美术《年鉴》大赛；2023 年 4 月 25 日公布结果，铜奖名单列有<b>“候艳　蜡染作品《苗族蜡染》”</b>。</p>' +
+      '<p class="cx-p">公开的人物报道里，她的主业始终是刺绣，没有出现蜡染的工序、工具与作品细节；获奖署名的“候”与“侯”是否为同一人，也尚待核实。因此本作把她写作<b>“苗族刺绣传承人、蜡染创作参与者（待核）”</b>，不把蜡染当作她的主业。</p>' +
+    '</div>' +
+    '<div class="cx-sec"><i></i>蜡染四道工序</div>' +
+    '<div class="cx-card"><div class="cx-4step">' +
+      '<div class="s4"><span class="no">一</span><div><h4>点蜡</h4><p>用蜡刀蘸取熔化的蜂蜡，在土布上绘制纹样。蜡液冷却后形成蜡膜，保护布料不被染色。</p></div></div>' +
+      '<div class="s4"><span class="no">二</span><div><h4>染色</h4><p>将画好蜡的布放入天然靛蓝染缸中浸染。有蜡的地方染不上色，无蜡的地方染成靛蓝。</p></div></div>' +
+      '<div class="s4"><span class="no">三</span><div><h4>脱蜡</h4><p>染好的布放入沸水中煮，蜡膜熔化脱落，布面上就露出蓝白分明的花纹。</p></div></div>' +
+      '<div class="s4"><span class="no">四</span><div><h4>冰纹</h4><p>手工蜡染的布在染色和晾晒中会自然开裂，形成独一无二的冰裂纹路——这是机器仿不了的。</p></div></div>' +
+    '</div></div>' +
+    '<p class="cx-note">资料依据：马关县、文山州公开报道与政府公告（2026-11 整理），含《文山发布》2026-07-19、《澎湃新闻》2023-05-07、文山州第六批州级传承人公告等。游戏内场景与对白为教学演绎；标注“待核”的内容不作为结论。</p>';
+  }
+
+  function codexPat(){
+    const n = PATTERNS.filter(p => matched.has(p.id)).length;
+    return '<p class="cx-count">已收录 <b style="color:#e7cc96">' + n + '</b> / 8 组纹样' +
+      (n < 8 ? '<em class="cx-hint">未收录也能点开预览</em>' : '') + '</p>' +
+      '<div class="pat-grid">' + PATTERNS.map(p => {
+        const got = matched.has(p.id);
+        return '<button class="pat-cell ' + (got ? '' : 'lock') + '" data-pat="' + p.id + '">' +
+          '<span class="ph"><img src="' + p.img + '" alt="' + p.name + '">' +
+            (got ? '<i class="sl">✓</i>' : '<i class="pv-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2.2 12S5.7 6.4 12 6.4 21.8 12 21.8 12 18.3 17.6 12 17.6 2.2 12 2.2 12z"/><circle cx="12" cy="12" r="2.5"/></svg></i>') +
+          '</span>' +
+          '<span class="nm">' + (got ? p.name : '未收录 · 点开预览') + '</span>' +
+        '</button>';
+      }).join('') + '</div>' +
+      '<p class="cx-note">纹样类目依据《文山苗族传统服饰图纹》图谱整理：几何纹（锯齿、十字交叉、带状、圆圈与点）、动物纹（蝴蝶、鱼、鸟）、植物纹（蕨菜）。布片为蜡染实物复原示意。</p>';
+  }
+
+  function renderCodex(){
+    q('#paneStory').innerHTML = codexStory();
+    q('#panePat').innerHTML = codexPat();
+  }
+  function setCodexTab(tab){
+    document.querySelectorAll('.cx-tab').forEach(t => t.classList.toggle('on', t.dataset.tab === tab));
+    document.querySelectorAll('.cx-pane').forEach(p => p.classList.toggle('on', p.id === 'pane' + tab.charAt(0).toUpperCase() + tab.slice(1)));
+  }
+  function openCodex(tab, from){
+    codexFrom = from || 'hub';
+    renderCodex();
+    setCodexTab(tab || 'story');
+    q('#cxScroll').scrollTop = 0;
+    go('codex');
+  }
+  q('#cxBack').addEventListener('click', () => {
+    if(codexFrom === 'story'){ go('story'); }
+    else if(codexFrom === 'mres'){ go('mres'); }
+    else { renderHub(); go('hub'); }
+  });
+  q('.cx-tabs').addEventListener('click', e => {
+    const tab = e.target.closest('.cx-tab');
+    if(!tab) return;
+    setCodexTab(tab.dataset.tab);
+    SFX.tick();
+  });
+  q('#panePat').addEventListener('click', e => {
+    const cell = e.target.closest('.pat-cell');
+    if(!cell) return;
+    const p = PATTERNS.find(x => x.id === cell.dataset.pat);
+    if(!p) return;
+    openPbox(p.id, 'hub');
+  });
+
+  function openPatSheet(p, preview){
+    q('#psTitle').textContent = p.name + (preview ? ' · 预览' : ' · 纹样详解');
+    q('#psName').textContent = p.name;
+    q('#psImg').src = p.img;
+    q('#psDesc').textContent = p.full || p.desc;
+    q('#patSheet').classList.add('on');
+    q('#patSheet').setAttribute('data-preview', preview ? '1' : '0');
+  }
+  function closePatSheet(){ q('#patSheet').classList.remove('on'); }
+  q('#psClose').addEventListener('click', closePatSheet);
+  q('#psOk').addEventListener('click', closePatSheet);
+  q('#btnArchive1').addEventListener('click', () => openCodex('story', 'story'));
+  q('#btnArchive2').addEventListener('click', () => openCodex('story', 'hub'));
+
+  /* ================= 返回按钮 ================= */
+  document.querySelectorAll('[data-back]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const to = btn.getAttribute('data-back');
+      if(to === 'hub'){ renderHub(); go('hub'); }
+      if(to === 'pick'){ renderPick(); }
+    });
+  });
+
+  /* ================= 入口 ================= */
+  q('#btnEnter').addEventListener('click', () => {
+    Sound.unlock(); SFX.enter();
+    startStory();
+    go('story');
+  });
+
+  renderHub();
+
+  /* ================= 调试 / 截图用 ================= */
+  if(qa){
+    try{ Sound.unlock = function(){}; Sound.tick = function(){}; }catch(e){}
+    const st = document.createElement('style');
+    st.textContent = '*{transition:none!important}';
+    document.head.appendChild(st);
+    setTimeout(() => {
+      if(qa === 'story'){ startStory(); go('story'); }
+      if(qa === 'story2'){ li = 0; nextLine(); go('story'); }
+      const poseMap = {posetalk:4, poseteach:5, posesigh:6, poseinvite:7};
+      if(poseMap[qa]){ li = poseMap[qa] - 1; nextLine(); go('story'); }
+      if(qa === 'hub'){ renderHub(); go('hub'); }
+      if(qa === 'hubatlas'){ renderHub(); go('hub'); const sc = document.querySelector('.hub-scroll'); if(sc) sc.scrollTop = 999; }
+      if(qa === 'hubbottom'){ S.matchDone = true; S.asmDone = true; S.waxDone = true; S.mScore = 80; renderHub(); go('hub'); const sc2 = document.querySelector('.hub-scroll'); if(sc2) sc2.scrollTop = 999; }
+      if(qa === 'hubpat'){ renderHub(); go('hub'); openPbox('bfly', 'hub'); }
+      if(qa === 'hubdone'){ S.matchDone = true; S.asmDone = true; S.waxDone = true; S.mScore = 80; renderHub(); go('hub'); }
+      if(qa === 'atlas'){ openCodex('story', 'hub'); }
+      if(qa === 'codexpat'){ PATTERNS.forEach(p => matched.add(p.id)); openCodex('pat', 'hub'); }
+      if(qa === 'patdetail'){ PATTERNS.forEach(p => matched.add(p.id)); openCodex('pat', 'hub'); openPbox(PATTERNS[3].id, 'hub'); }
+      if(qa === 'codexlock'){ openCodex('pat', 'hub'); }
+      if(qa === 'patpreview'){ openCodex('pat', 'hub'); openPbox(PATTERNS[2].id, 'hub'); }
+      if(qa === 'match'){ enterMatch(); document.getElementById('howtoClose').click(); }
+      if(qa === 'match2'){ enterMatch(); matched.add('zig'); matched.add('cross'); matched.add('band'); matched.add('circle'); mRound = 1; startRound(); }
+      if(qa === 'mres'){ S.matchDone = true; S.mScore = 80; q('#mresScore').textContent = 80; go('mres'); }
+      if(qa.indexOf('bridge')===0){ startBridge(); const k=+qa.slice(6); if(k>0){ for(let i=0;i<k;i++) nextBridge(); } }
+      if(qa === 'b2a'){ startBridge2(); }
+      if(qa === 'bridge1'){ startBridge(); }
+      if(qa === 'bridge2'){ startBridge(); nextBridge(); }
+      if(qa === 'bridge3'){ startBridge(); nextBridge(); nextBridge(); }
+      if(qa === 'b2b'){ startBridge2(); nextBridge2(); }
+      if(qa === 'b2c'){ startBridge2(); nextBridge2(); nextBridge2(); }
+      if(qa === 'asm'){ initMemo(); document.getElementById('howtoClose').click(); }
+      if(qa === 'asmone'){ initMemo(); closeHowto(); q('#memoGrid').children[0].click(); }
+      if(qa === 'asmhit'){ initMemo(); closeHowto(); const cs = [].slice.call(document.querySelectorAll('#memoGrid .mc')); cs[0].click(); cs[1].click(); }
+      if(qa === 'asmdone'){ initMemo(); closeHowto(); memoAutoAll(); }
+      if(qa === 'asmdemo'){ initMemo(); closeHowto(); openDemo('memo'); }
+      if(qa === 'matchdemo'){ enterMatch(); closeHowto(); setTimeout(() => openDemo('match'), 120); }
+      if(qa === 'waxdemo'){ startWax('zig'); closeHowto(); setTimeout(() => openDemo('wax'), 120); }
+      if(qa === 'matchpbox'){ enterMatch(); closeHowto(); setTimeout(() => openPbox(ROUNDS[0][0].id, 'match'), 120); }
+      if(qa === 'waxdye'){ startWax('zig'); closeHowto(); setTimeout(() => { openDemo('wax'); demoTok++; q('#dwWax').style.strokeDashoffset = '0'; q('#dwax').classList.add('dyed'); q('#dwBlue').style.opacity = '1'; q('#dwCov').textContent = '100%'; q('#mdemoSay').textContent = '入靛缸——蜡挡住的地方，染不上色'; }, 200); }
+      if(qa === 'learn'){ startLearn(); }
+      if(qa === 'learn8'){ S.learned = false; startLearn(); lrIdx = 7; renderLearn(); }
+      if(qa === 'asmfull'){
+        initMemo();
+        document.getElementById('howtoClose').click();
+        memoAutoAll();
+      }
+      if(qa === 'ares'){ S.asmDone = true; go('ares'); }
+      if(qa === 'pick'){ renderPick(); }
+      if(qa === 'pbox'){ renderPick(); openPbox('zig'); }
+      if(qa === 'pickbfly'){ startWax('bfly'); }
+      if(qa === 'draw0'){ startWax('cross'); document.getElementById('howtoClose').click(); }
+      if(qa === 'draw'){
+        startWax('cross');
+        guideLines.forEach(line => {
+          const st = line.map(p => ({x:p.x + 1, y:p.y + 1}));
+          strokes.push(st);
+          for(let i = 1; i < st.length; i++) drawStrokeLine(st[i - 1], st[i]);
+        });
+        covValue = calcCoverage(); updateCovUI(Math.round(covValue * 100));
+      }
+      if(qa === 'dye'){
+        startWax('cross');
+        guideLines.forEach(line => strokes.push(line.map(p => ({x:p.x, y:p.y}))));
+        S.waxDone = true; buildWaxLayer(); go('dye');
+        paintCloth(1, 0);
+        q('#dyeToast').classList.add('show');
+      }
+      if(qa === 'res'){
+        startWax('cross');
+        guideLines.forEach(line => strokes.push(line.map(p => ({x:p.x, y:p.y}))));
+        buildWaxLayer();
+        const rc = q('#resCanvas');
+        dctx = prep(dyeCv, W, H); paintCloth(1, 0);
+        const rctx = prep(rc, W, H);
+        rctx.drawImage(dyeCv, 0, 0, dyeCv.width, dyeCv.height, 0, 0, W, H);
+        q('#resCanvas').style.width = '306px'; q('#resCanvas').style.height = '346px';
+        closeHowto(); go('res');
+      }
+      if(qa === 'final'){ S.matchDone = S.asmDone = S.waxDone = true; S.mScore = 80; renderFinal(); go('final'); }
+      if(qa === 'flow'){
+        const sleep = ms => new Promise(r => setTimeout(r, ms));
+        (async () => {
+          startLearn();
+          await sleep(80);
+          S.learned = true;
+          enterMatch();
+          await sleep(120);
+          for(const round of ROUNDS){
+            for(const p of round){
+              const t = document.querySelector('.ptile[data-id="' + p.id + '"]'); if(t) t.click();
+              const c = document.querySelector('.mcard[data-id="' + p.id + '"]'); if(c) c.click();
+            }
+            await sleep(1600);
+          }
+          q('#btnMresBack').click();
+          await sleep(120);
+          const asmTask = document.querySelector('.task[data-task=asm]'); if(asmTask) asmTask.click();
+          await sleep(260);
+          memoAutoAll();
+          await sleep(1600);
+          q('#btnAresBack').click();
+          await sleep(220);
+          const waxTask = document.querySelector('.task[data-task=wax]'); if(waxTask) waxTask.click();
+          await sleep(160);
+          const pick = document.querySelector('.pick[data-id=cross]'); if(pick) pick.click();
+          await sleep(420);
+          const cv = q('#waxCanvas'); cv.setPointerCapture = () => {}; cv.releasePointerCapture = () => {};
+          const rr = cv.getBoundingClientRect();
+          const sx = x => rr.left + x * rr.width / W, sy = y => rr.top + y * rr.height / H;
+          const pe = (t, x, y) => cv.dispatchEvent(new PointerEvent(t, {bubbles:true, cancelable:true, pointerId:1, pointerType:'mouse', isPrimary:true, clientX:sx(x), clientY:sy(y)}));
+          for(let y = 6; y < H - 4; y += 9){
+            pe('pointerdown', 6, y);
+            for(let x = 6; x < W - 4; x += 7) pe('pointermove', x, y);
+            pe('pointerup', W - 4, y);
+          }
+          await sleep(320);
+          const dye = q('#btnDye'); if(dye && !dye.disabled) dye.click();
+          await sleep(4700);
+          q('#btnResBack').click();
+          await sleep(520);
+          const cta = document.querySelector('.hub-cta .btn'); if(cta) cta.click();
+        })();
+      }
+    }, 60);
+  }
+})();
+</script>
+</body>
+</html>
